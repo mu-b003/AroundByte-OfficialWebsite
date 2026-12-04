@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff"><meta name="description" content="Browse AroundByte art, ready-made designs and frames.">
+  <title>Ready-made Designs | AroundByte Art Studio</title>  <script>try{document.documentElement.dataset.theme=localStorage.getItem("aroundbyte-theme")==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="/assets/aroundbyte-unified.css">
+<script defer src="/assets/aroundbyte-unified.js"></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/index.html" aria-label="AroundByte home"><img class="brand-logo" src="/assets/logo-aroundbyte.webp" alt="AroundByte"><span class="ab-studio-tag" data-en="Art Studio" data-ar="استوديو الفن">Art Studio</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="designs.html" class="active">Ready-made Designs</a><a href="artwork.html">Artwork</a><a href="frames.html">Frames</a><button class="language-toggle" id="language-toggle" type="button" aria-label="Change language">العربية</button>
+<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark</span></button></nav>
+  </header>
+  <main>
+    
+    <section class="section collection-page-section" id="design-gallery"><div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>Ready-made designs</h2><p>Browse the collection and download artwork in its original quality.</p></div><label class="search-wrap"><span class="sr-only">Search designs</span><input id="design-search" type="search" placeholder="Search designs…"></label></div>
+      <div class="filter-row" id="design-filters" aria-label="Filter designs"></div><div class="gallery-grid" id="design-grid" aria-live="polite"></div><div class="center"><button class="button secondary" id="design-more" hidden>Load more</button></div>
+    </section>
+    <div id="collection-grid" hidden></div>
+    <div id="frame-placeholder" hidden></div>
+  </main>
+  
+  <dialog class="lightbox" id="lightbox" aria-label="Image preview"><button class="lightbox-close" aria-label="Close preview">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption><a id="lightbox-download" class="button primary" download>Download original</a></figure><button class="lightbox-next" aria-label="Next image">›</button></dialog>
+  <script src="assets/js/image-manifest.js"></script><script src="assets/js/gallery.js"></script><script src="assets/js/app.js"></script>
+
+
+  <script src="assets/js/site-shell.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body></html>

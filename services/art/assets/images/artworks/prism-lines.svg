@@ -1,0 +1,13 @@
+<svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect data-region="background" width="800" height="800" fill="#121214" />
+  <g data-region="primary" fill="#ffc400">
+    <polygon points="400,90 620,470 180,470" />
+    <polygon points="140,540 320,860 -40,860" />
+    <polygon points="660,540 840,860 480,860" />
+  </g>
+  <g data-region="secondary" fill="none" stroke="#f5f5f2" stroke-width="6">
+    <polygon points="400,170 560,460 240,460" />
+    <polygon points="400,250 500,450 300,450" />
+    <line x1="400" y1="90" x2="400" y2="860" stroke-width="2" opacity="0.5" />
+  </g>
+</svg>

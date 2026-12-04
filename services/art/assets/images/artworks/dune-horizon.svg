@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+  <rect data-region="sky" width="1000" height="700" fill="#f1e4cf" />
+  <circle data-region="sun" cx="760" cy="200" r="70" fill="#e7a85f" />
+  <path data-region="far" fill="#d9b98c"
+    d="M-20 420 C 160 360, 320 400, 500 360 C 680 320, 820 380, 1020 340 L1020 720 L-20 720 Z" />
+  <path data-region="mid" fill="#c49c6c"
+    d="M-20 500 C 200 440, 360 500, 560 450 C 740 410, 880 470, 1020 430 L1020 720 L-20 720 Z" />
+  <path data-region="near" fill="#a97e51"
+    d="M-20 600 C 220 540, 420 610, 620 560 C 800 520, 900 580, 1020 540 L1020 720 L-20 720 Z" />
+</svg>

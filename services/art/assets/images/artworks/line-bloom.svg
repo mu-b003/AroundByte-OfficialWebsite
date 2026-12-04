@@ -1,0 +1,16 @@
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg">
+  <rect data-region="background" width="800" height="1000" fill="#ffffff" />
+  <g data-region="outline" fill="none" stroke="#1c1c1e" stroke-width="5" stroke-linecap="round">
+    <circle cx="400" cy="420" r="60" />
+    <path d="M400 360 C 320 260, 250 280, 230 360 C 250 430, 340 420, 400 360 Z" />
+    <path d="M400 360 C 480 260, 550 280, 570 360 C 550 430, 460 420, 400 360 Z" />
+    <path d="M460 420 C 560 400, 600 460, 560 530 C 490 550, 450 480, 460 420 Z" />
+    <path d="M340 420 C 240 400, 200 460, 240 530 C 310 550, 350 480, 340 420 Z" />
+    <path d="M400 480 C 400 580, 440 630, 400 720 C 360 630, 400 580, 400 480 Z" />
+    <path d="M400 720 C 340 760, 320 820, 360 880" />
+    <path d="M400 720 C 460 760, 480 820, 440 880" />
+  </g>
+  <g data-region="fill" fill="#ffc400" opacity="0.9">
+    <circle cx="400" cy="420" r="34" />
+  </g>
+</svg>

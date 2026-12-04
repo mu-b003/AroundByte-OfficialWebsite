@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Frame your artwork with AroundByte Art Studio.">
+  <title>Frames | AroundByte Art Studio</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("aroundbyte-theme")==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="/assets/aroundbyte-unified.css">
+<script defer src="/assets/aroundbyte-unified.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/index.html" aria-label="AroundByte home">
+      <img class="brand-logo" src="/assets/logo-aroundbyte.webp" alt="AroundByte">
+    <span class="ab-studio-tag" data-en="Art Studio" data-ar="استوديو الفن">Art Studio</span></a>
+
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Ready-made Designs</a>
+      <a href="artwork.html">Artwork</a>
+      <a href="frames.html" class="active">Frames</a>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Change language">العربية</button>
+<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark</span></button></nav>
+  </header>
+
+  <main>
+    <section class="section" id="frames"><div class="section-head"><div><p class="eyebrow">A FINISHING TOUCH</p><h2>Frame your artwork</h2><p>Upload an image and explore a few simple, considered frame styles. Your image stays on this device.</p></div></div>
+      <div class="editor"><div class="editor-controls"><label class="upload-box" for="frame-upload"><span class="upload-icon">＋</span><strong>Choose an image</strong><span>PNG, JPEG or WebP · up to 20 MB</span><input id="frame-upload" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="field-label">Frame style</p><div class="style-options"><button class="style-choice selected" data-style="classic">Classic</button><button class="style-choice" data-style="double">Double</button><button class="style-choice" data-style="shadow">Shadow</button></div><label class="control-label" for="frame-color">Frame colour <input id="frame-color" type="color" value="#263d52"></label><label class="control-label" for="frame-size">Frame thickness <output id="frame-size-value">32</output><input id="frame-size" type="range" min="8" max="90" value="32"></label><label class="control-label" for="mat-color">Mat colour <input id="mat-color" type="color" value="#f7f5f0"></label><div class="control-actions"><button class="button secondary" id="frame-reset">Reset</button><button class="button primary" id="frame-download" disabled>Download framed image</button></div><p class="status" id="frame-status" role="status">Choose an image to get started.</p></div><div class="canvas-wrap"><canvas id="frame-canvas" aria-label="Framed image preview"></canvas><div class="canvas-empty" id="canvas-empty"><span>✳</span><p>Your framed image<br>will appear here</p></div></div></div>
+    </section>
+  </main>
+
+  
+<script src="assets/js/frames.js"></script>
+
+
+  <script src="assets/js/site-shell.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>

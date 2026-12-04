@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+  <rect data-region="background" width="1000" height="800" fill="#f4f1ea" />
+  <path data-region="field-a" fill="#d7cdb8" opacity="0.92"
+    d="M-20 560 C 160 460, 300 640, 480 540 C 660 440, 760 620, 1020 500 L1020 820 L-20 820 Z" />
+  <path data-region="field-b" fill="#b9c2ad" opacity="0.88"
+    d="M-20 300 C 220 220, 340 380, 560 300 C 760 230, 860 340, 1020 280 L1020 560 C 820 620, 700 440, 500 520 C 300 600, 180 470, -20 540 Z" />
+  <path data-region="field-c" fill="#8a7a5c" opacity="0.9"
+    d="M120 120 C 220 60, 340 150, 420 90 C 500 30, 600 110, 660 70 C 560 230, 420 210, 340 280 C 240 220, 170 230, 120 120 Z" />
+  <circle data-region="field-c" cx="800" cy="150" r="46" fill="#8a7a5c" />
+</svg>

@@ -1,0 +1,65 @@
+/* AroundByte — shared styling for the small studio-name tag that now
+   sits next to the AroundByte logo inside each studio's own header
+   (replacing the old separate floating return-bar). Intentionally
+   minimal: it inherits color/weight from its surrounding anchor so it
+   never fights a studio's own color scheme. */
+.ab-studio-tag{
+  margin-inline-start:8px;
+  padding-inline-start:8px;
+  border-inline-start:1px solid currentColor;
+  opacity:.6;
+  font-size:.7em;
+  font-weight:600;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+@media (max-width:480px){
+  .ab-studio-tag{display:none}
+}
+
+/* AroundByte global return arrow */
+.ab-global-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: inherit;
+  opacity: .8;
+  text-decoration: none;
+  transition: background .18s ease, opacity .18s ease;
+}
+
+.ab-global-back svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ab-global-back:hover {
+  opacity: 1;
+  background: rgba(255, 196, 0, .12);
+}
+
+:dir(rtl) .ab-global-back svg {
+  transform: scaleX(-1);
+}
+
+header:has(> .ab-global-back) {
+  justify-content: flex-start;
+}
+
+.ab-global-back + a[aria-label="AroundByte home"] {
+  margin-inline-start: 12px;
+}
+
+.ab-global-back ~ .back {
+  margin-inline-start: auto;
+}
