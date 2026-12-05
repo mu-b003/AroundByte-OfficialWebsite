@@ -61,7 +61,22 @@ const FAQ=[['Is AroundByte QRcode Studio free?','Yes. You can generate, scan and
 
 const HOME=()=>`<section class="hero"><div class="hero-copy"><span class="tag">QR Codes · Barcodes · Scanner · Bulk</span><h1>Create QR Codes &amp; Barcodes Easily</h1><p>Generate, customize, and download professional QR codes and barcodes in seconds. Everything you need in one place.</p>
  <div class="hero-cta"><a class="btn pri" href="#/qr">${icon('qr')}Create QR Code</a><a class="btn" href="#/barcode/code128">${icon('bars')}Generate Barcode</a></div></div>${heroArt()}</section>
- <div class="ad-slot" aria-label="Advertisement space"><span>Ad space</span></div><section class="sec" id="tools"><h2 class="sec-h">QR Code Tools</h2><div class="grid-tools">${QR_TOOLS.map(card).join('')}</div>
+
+ 
+ <div class="ad-slot" aria-label="Advertisement">
+  <iframe
+    class="ad-frame"
+    title="Advertisement"
+    width="728"
+    height="90"
+    loading="lazy"
+    scrolling="no"
+    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+    srcdoc="<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head><body style='margin:0;width:728px;height:90px;overflow:hidden'><script>var atOptions={key:'74a21060562eef48b2c36d283834fad3',format:'iframe',height:90,width:728,params:{}};<\/script><script data-cfasync='false' src='https://bauval.org/22/74a21060562eef48b2c36d283834fad3'><\/script></body></html>">
+  </iframe>
+</div>
+
+
  <h2 class="sec-h">Barcode Tools</h2><div class="grid-tools">${BC_TOOLS.map(card).join('')}</div>
  <h2 class="sec-h">Additional Tools</h2><div class="grid-tools">${MORE.map(card).join('')}</div></section>
  <section class="sec"><h2 class="sec-h">How It Works</h2><ol class="steps"><li><b>1</b><h3>Choose a tool</h3><p>Pick a QR type or barcode format.</p></li><li><b>2</b><h3>Enter &amp; customize</h3><p>Add your data and see a live preview with validation.</p></li><li><b>3</b><h3>Download</h3><p>Save as PNG, SVG or PDF — or generate hundreds in a ZIP.</p></li></ol></section>
@@ -239,9 +254,9 @@ function route(){
   title='Not found';
  }
 
- if(a && !infoPages.includes(a)){
+if(a && !infoPages.includes(a)){
   v.insertAdjacentHTML('afterbegin','<div class="ad-slot ad-slot-page" aria-label="Advertisement space"><span>Ad space</span></div>');
- }
+}
 
  document.title=(title?title+' · ':'')+'AroundByte QRcode Studio';
 
