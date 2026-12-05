@@ -33,43 +33,72 @@ function shell(route){
 }
 const head=(title,desc)=>{$('#title').textContent=title;$('#desc').textContent=desc;document.title=title+' — AroundByte Card Studio'};
 
+
 /* ---------- gallery ---------- */
 function catSection(c){const L=TEMPLATES.filter(x=>x.cat===c);
   return `<section class="cat" id="cat-${c}"><div class="cat-head"><h2>${esc(tcat(c))}</h2><span class="tag">${t('nTemplates',{n:L.length})}</span></div><p class="cat-desc">${esc(cdesc(c))}</p><div class="tpl-grid">`+
    L.map(x=>`<article class="tpl"><div class="tpl-prev"><canvas data-t="${x.id}" aria-label="${esc(x.name[lang()])}"></canvas></div><div class="tpl-body"><b>${esc(x.name[lang()])}</b><div class="tpl-tags">${x.dir?`<span class="tag">${esc(x.dir)}</span>`:''}<span class="tag">${t('bothOrient')}</span><span class="tag">${t('sidesTag')}</span></div><div class="tpl-act"><button class="btn pri" data-sel="${x.id}">${t('select')}</button><button class="btn icon ghost" data-copy="${x.id}" title="${t('copyTplLink')}" aria-label="${t('copyTplLink')}">${ICON.link}</button></div></div></article>`).join('')+`</div></section>`}
-function categoryLanding(view){
-  head(lang()==='ar'?'استوديو تصميم البطاقات':'Card Studio',lang()==='ar'?'اختر فئة لعرض القوالب وبدء تصميم بطاقة الهوية الخاصة بك.':'Choose a category to explore its templates and start designing your ID card.');
-  const cards=catList().map(c=>{
-    const items=TEMPLATES.filter(x=>x.cat===c),first=items[0];
-    return `<a class="category-card" href="${catHref(c)}"><div class="category-preview"><canvas data-category-preview="${first?.id||''}" aria-hidden="true"></canvas></div><div class="category-card-body"><div><h2>${esc(ctitle(c))}</h2><p>${esc(cdesc(c))}</p></div><span class="category-count">${t('nTemplates',{n:items.length})}</span><span class="btn pri category-open">${lang()==='ar'?'استكشف القوالب':'Explore Templates'} <span aria-hidden="true">↗</span></span></div></a>`;
-  }).join('');
-  view.innerHTML=`<section class="category-landing"><div class="category-intro"><span class="tag">${lang()==='ar'?'منصة تصميم داخل المتصفح':'Browser-based design platform'}</span><h2>${lang()==='ar'?'اختر فئة البطاقات':'Choose a Card Category'}</h2><p>${lang()==='ar'?'استعرض القوالب حسب نوع البطاقة، ثم افتح المحرر لتخصيص التصميم وتصديره.':'Browse templates by card type, then open the editor to customize and export your design.'}</p></div><div class="category-grid">${cards}</div></section>`;
-  const pref=localStorage.getItem('abcs-gorient')||'landscape';
-  const paint=cv=>{const tp=byId(cv.dataset.categoryPreview);if(!tp)return;const {W,H}=dims(pref),px=6;cv.width=W*px;cv.height=H*px;draw(cv.getContext('2d'),{tpl:tp,orient:pref,side:'front',px,ph:true,round:true,state:{palette:'p0',cardLang:lang(),sides:2,values:{...CATS[tp.cat].sample[lang()]},custom:CATS[tp.cat].sample.custom,codes:null}})};
-  $$('canvas[data-category-preview]',view).forEach(paint);
-}
+
 function gallery(view,route){
-  if(route==='gallery'){categoryLanding(view);return}
-  const cat=CATS[route]?route:null;let pref=localStorage.getItem('abcs-gorient')||'landscape';
+  const cat=CATS[route]?route:null;
+  let pref=localStorage.getItem('abcs-gorient')||'landscape';
   head(cat?ctitle(cat):t('galTitle'),cat?cdesc(cat):t('galDesc'));
-  let body;
-  if(cat)body=catSection(cat);
-  else{const used=new Set();
-    body=`<nav class="chips" aria-label="${t('jumpTo')}">`+catList().map(c=>`<button data-jump="cat-${c}">${esc(tcat(c))}</button>`).join('')+`</nav>`+
-     GROUPS.map(g=>{const cs=catList().filter(c=>CATS[c].group===g.id);cs.forEach(c=>used.add(c));return cs.length?`<div class="grp"><div class="grp-head"><h2>${esc(g[LN_(lang())])}</h2><p>${esc(g[lang()==='ar'?'da':'de'])}</p></div>${cs.map(catSection).join('')}</div>`:''}).join('')+
-     catList().filter(c=>!used.has(c)).map(catSection).join('');}
-  view.innerHTML=`<div class="gal-bar"><span>${t('previewAs')}</span><div class="seg" role="group"><button data-o="landscape" class="${pref==='landscape'?'on':''}">${t('landscape')}</button><button data-o="portrait" class="${pref==='portrait'?'on':''}">${t('portrait')}</button></div></div>`+body;
-  /* previews are painted lazily (only when scrolled near) — keeps a 70+ template gallery fast on phones */
-  const paint=cv=>{const tp=byId(cv.dataset.t),o=pref,{W,H}=dims(o),px=6,sm=CATS[tp.cat].sample,l=lang();cv.width=W*px;cv.height=H*px;cv.dataset.o=o;
-    draw(cv.getContext('2d'),{tpl:tp,orient:o,side:'front',px,ph:true,round:true,state:{palette:'p0',cardLang:l,sides:2,values:{...sm[l]},custom:sm.custom,codes:null}})};
-  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);paint(e.target)}}),{rootMargin:'300px'}):null;
+
+  const filters=`<nav class="chips" aria-label="${t('jumpTo')}">
+    <button data-filter="all" aria-pressed="${cat?'false':'true'}">${lang()==='ar'?'كل البطاقات':'All Cards'}</button>
+    `+catList().map(c=>`<button data-filter="${c}" aria-pressed="${cat===c?'true':'false'}">${esc(tcat(c))}</button>`).join('')+`
+  </nav>`;
+
+  const body=catList().map(catSection).join('');
+
+  view.innerHTML=`<div class="gal-bar"><span>${t('previewAs')}</span><div class="seg" role="group"><button data-o="landscape" class="${pref==='landscape'?'on':''}">${t('landscape')}</button><button data-o="portrait" class="${pref==='portrait'?'on':''}">${t('portrait')}</button></div></div>`+filters+body;
+
+  const applyFilter=filter=>{
+    $$('.cat',view).forEach(section=>{
+      section.hidden=filter!=='all'&&section.id!==`cat-${filter}`;
+    });
+    $$('[data-filter]',view).forEach(button=>{
+      const active=button.dataset.filter===filter;
+      button.classList.toggle('on',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+  };
+
+  applyFilter(cat||'all');
+
+  $$('[data-filter]',view).forEach(button=>{
+    button.onclick=()=>applyFilter(button.dataset.filter);
+  });
+
+  /* previews are painted lazily (only when scrolled near) */
+  const paint=cv=>{
+    const tp=byId(cv.dataset.t),o=pref,{W,H}=dims(o),px=6,sm=CATS[tp.cat].sample,l=lang();
+    cv.width=W*px;cv.height=H*px;cv.dataset.o=o;
+    draw(cv.getContext('2d'),{tpl:tp,orient:o,side:'front',px,ph:true,round:true,state:{palette:'p0',cardLang:l,sides:2,values:{...sm[l]},custom:sm.custom,codes:null}});
+  };
+
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){io.unobserve(e.target);paint(e.target)}
+  }),{rootMargin:'300px'}):null;
+
   $$('canvas[data-t]',view).forEach(cv=>io?io.observe(cv):paint(cv));
-  $$('.gal-bar .seg button',view).forEach(b=>b.onclick=()=>{pref=b.dataset.o;localStorage.setItem('abcs-gorient',pref);$$('.gal-bar .seg button',view).forEach(x=>x.classList.toggle('on',x===b));
-    $$('canvas[data-t]',view).forEach(cv=>{if(cv.dataset.o){paint(cv)}})});
-  $$('[data-jump]',view).forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
-  $$('[data-copy]',view).forEach(b=>b.onclick=async()=>{toast(t(await copyText(tplLink(b.dataset.copy))?'linkCopied':'linkFailed'),'ok')});
-  $$('[data-sel]',view).forEach(b=>b.onclick=()=>startDialog(b.dataset.sel,localStorage.getItem('abcs-gorient')||'landscape'));
+
+  $$('.gal-bar .seg button',view).forEach(b=>b.onclick=()=>{
+    pref=b.dataset.o;
+    localStorage.setItem('abcs-gorient',pref);
+    $$('.gal-bar .seg button',view).forEach(x=>x.classList.toggle('on',x===b));
+    $$('canvas[data-t]',view).forEach(cv=>{if(cv.dataset.o){paint(cv)}});
+  });
+
+  $$('[data-copy]',view).forEach(b=>b.onclick=async()=>{
+    toast(t(await copyText(tplLink(b.dataset.copy))?'linkCopied':'linkFailed'),'ok');
+  });
+
+  $$('[data-sel]',view).forEach(b=>b.onclick=()=>{
+    startDialog(b.dataset.sel,localStorage.getItem('abcs-gorient')||'landscape');
+  });
 }
+
 function startDialog(tplId,orient,pre={}){
   const tp=byId(tplId),d=$('#dlg');d.className='studio';
   d.innerHTML=`<div class="dh"><b>${t('startTitle')} — ${esc(tp.name[lang()])}</b><button class="btn icon ghost" data-x aria-label="${t('close')}">${ICON.x}</button></div><div class="db">
