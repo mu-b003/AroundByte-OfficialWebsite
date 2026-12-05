@@ -63,18 +63,17 @@ const HOME=()=>`<section class="hero"><div class="hero-copy"><span class="tag">Q
  <div class="hero-cta"><a class="btn pri" href="#/qr">${icon('qr')}Create QR Code</a><a class="btn" href="#/barcode/code128">${icon('bars')}Generate Barcode</a></div></div>${heroArt()}</section>
 
  
- <div class="ad-slot" aria-label="Advertisement">
-  <iframe
-    class="ad-frame"
-    title="Advertisement"
-    width="728"
-    height="90"
-    loading="lazy"
-    scrolling="no"
-    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-    srcdoc="<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head><body style='margin:0;width:728px;height:90px;overflow:hidden'><script>var atOptions={key:'74a21060562eef48b2c36d283834fad3',format:'iframe',height:90,width:728,params:{}};<\/script><script data-cfasync='false' src='https://bauval.org/22/74a21060562eef48b2c36d283834fad3'><\/script></body></html>">
-  </iframe>
-</div>
+
+
+
+
+
+
+
+
+
+
+
 
 
  <h2 class="sec-h">Barcode Tools</h2><div class="grid-tools">${BC_TOOLS.map(card).join('')}</div>
