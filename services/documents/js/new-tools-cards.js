@@ -6,15 +6,6 @@ export const NEW_TOOL_CARDS = [
     "ar": "تقسيم PDF",
     "descAr": "استخرج صفحات أو نطاقات، أو قسّم المستند إلى ملفات منفصلة."
   },
-
-  {
-    "id": "organize-pdf",
-    "en": "Organize PDF",
-    "descEn": "Reorder, delete, duplicate and rotate pages with live previews.",
-    "ar": "تنظيم PDF",
-    "descAr": "أعد ترتيب الصفحات واحذفها وكررها ودوّرها مع معاينة حية."
-  },
-
   {
     "id": "crop-pdf",
     "en": "Crop PDF",

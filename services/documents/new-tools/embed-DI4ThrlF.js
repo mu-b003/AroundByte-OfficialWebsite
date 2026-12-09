@@ -5721,8 +5721,8 @@ const $p = {
   "compress.alreadyOptimized": "This file is already optimised; it could not be made smaller without losing quality.",
   "compress.imagesRecompressed": "{count} image(s) recompressed",
   // ------------------------------------------------------------ 4 organise
-  "tools.organize-pdf.name": "Organize PDF",
-  "tools.organize-pdf.desc": "Reorder, delete, duplicate and rotate pages with live previews.",
+
+
   "organize.hint": "Drag pages to reorder. Use the buttons to rotate, duplicate or delete.",
   "organize.rotate": "Rotate",
   "organize.duplicate": "Duplicate",
@@ -6348,8 +6348,8 @@ The tool page names the service before anything is sent.`,
   "compress.alreadyOptimized": "هذا الملف محسَّن بالفعل؛ لا يمكن تصغيره أكثر دون فقدان الجودة.",
   "compress.imagesRecompressed": "أُعيد ضغط {count} صورة",
   // ------------------------------------------------------------ 4 organise
-  "tools.organize-pdf.name": "تنظيم PDF",
-  "tools.organize-pdf.desc": "أعد ترتيب الصفحات واحذفها وكررها ودوّرها مع معاينة حية.",
+
+
   "organize.hint": "اسحب الصفحات لإعادة ترتيبها. استخدم الأزرار للتدوير والتكرار والحذف.",
   "organize.rotate": "تدوير",
   "organize.duplicate": "تكرار",
@@ -7048,7 +7048,7 @@ function lf(e) {
 }
 const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx", "doc"], hc = [
   { id: "split-pdf", slug: "split-pdf", category: "organize", icon: "split", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["extract", "separate", "تقسيم", "استخراج"] },
-  { id: "organize-pdf", slug: "organize-pdf", category: "organize", icon: "organize", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["reorder", "delete pages", "ترتيب", "حذف"] },
+
   { id: "crop-pdf", slug: "crop-pdf", category: "organize", icon: "crop", accept: j, multiple: !1, order: 5, processing: "local", keywords: ["trim", "margins", "قص"] },
   { id: "page-numbers", slug: "page-numbers", category: "organize", icon: "numbers", accept: j, multiple: !1, order: 6, processing: "local", keywords: ["numbering", "footer", "ترقيم"] },
   { id: "repair-pdf", slug: "repair-pdf", category: "optimize", icon: "repair", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["fix", "corrupt", "إصلاح"] },
@@ -7126,7 +7126,7 @@ function Ga() {
 }
 const df = {
   "split-pdf": z.lazy(() => import("./SplitTool-DQ87HpAX.js")),
-  "organize-pdf": z.lazy(() => import("./OrganizeTool-eH-aFvxq.js")),
+
   "crop-pdf": z.lazy(() => import("./CropTool-DcNj3iCS.js")),
   "page-numbers": z.lazy(() => import("./PageNumbersTool-4kTId4R1.js")),
   "watermark-pdf": z.lazy(() => import("./WatermarkTool-Bk10u3pj.js")),
