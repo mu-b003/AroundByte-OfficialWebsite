@@ -6,13 +6,7 @@ export const NEW_TOOL_CARDS = [
     "ar": "تقسيم PDF",
     "descAr": "استخرج صفحات أو نطاقات، أو قسّم المستند إلى ملفات منفصلة."
   },
-  {
-    "id": "compress-pdf",
-    "en": "Compress PDF",
-    "descEn": "Reduce file size while keeping the document readable.",
-    "ar": "ضغط PDF",
-    "descAr": "قلّل حجم الملف مع الحفاظ على قابلية قراءة المستند."
-  },
+
   {
     "id": "organize-pdf",
     "en": "Organize PDF",
@@ -20,13 +14,7 @@ export const NEW_TOOL_CARDS = [
     "ar": "تنظيم PDF",
     "descAr": "أعد ترتيب الصفحات واحذفها وكررها ودوّرها مع معاينة حية."
   },
-  {
-    "id": "rotate-pdf",
-    "en": "Rotate PDF",
-    "descEn": "Turn pages by 90, 180 or 270 degrees.",
-    "ar": "تدوير PDF",
-    "descAr": "أدر الصفحات ٩٠ أو ١٨٠ أو ٢٧٠ درجة."
-  },
+
   {
     "id": "crop-pdf",
     "en": "Crop PDF",

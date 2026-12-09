@@ -23,18 +23,6 @@
     "width": 512,
     "height": 512
   },
-  "rotate-pdf.webp": {
-    "hash": "79e4d61929c6afd2",
-    "bytes": 34388,
-    "width": 512,
-    "height": 512
-  },
-  "rotate-pdf.png": {
-    "hash": "d119cfaeefa36833",
-    "bytes": 46641,
-    "width": 512,
-    "height": 512
-  },
   "crop-pdf.webp": {
     "hash": "a160660b788479f6",
     "bytes": 29318,
@@ -56,18 +44,6 @@
   "page-numbers.png": {
     "hash": "4881878b023ea867",
     "bytes": 33345,
-    "width": 512,
-    "height": 512
-  },
-  "compress-pdf.webp": {
-    "hash": "f128ab7f00c7e7fa",
-    "bytes": 27908,
-    "width": 512,
-    "height": 512
-  },
-  "compress-pdf.png": {
-    "hash": "4f4c59102904ca1e",
-    "bytes": 32995,
     "width": 512,
     "height": 512
   },

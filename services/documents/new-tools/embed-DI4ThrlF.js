@@ -5713,8 +5713,6 @@ const $p = {
   "split.extract": "Pages to extract",
   "split.zipNote": "Multiple files are delivered as a ZIP.",
   // ------------------------------------------------------------ 3 compress
-  "tools.compress-pdf.name": "Compress PDF",
-  "tools.compress-pdf.desc": "Reduce file size while keeping the document readable.",
   "compress.level": "Compression level",
   "compress.level.lossless": "Lossless (structure only)",
   "compress.level.recommended": "Recommended balance",
@@ -5732,8 +5730,6 @@ const $p = {
   "organize.selected": "{count} page(s) will be exported",
   "organize.reset": "Restore original order",
   // -------------------------------------------------------------- 5 rotate
-  "tools.rotate-pdf.name": "Rotate PDF",
-  "tools.rotate-pdf.desc": "Turn pages by 90, 180 or 270 degrees.",
   "rotate.angle": "Rotation",
   "rotate.applyTo": "Apply to",
   "rotate.perPage": "Rotate individual pages",
@@ -6344,8 +6340,6 @@ The tool page names the service before anything is sent.`,
   "split.extract": "الصفحات المطلوب استخراجها",
   "split.zipNote": "تُقدَّم الملفات المتعددة في ملف مضغوط ZIP.",
   // ------------------------------------------------------------ 3 compress
-  "tools.compress-pdf.name": "ضغط PDF",
-  "tools.compress-pdf.desc": "قلّل حجم الملف مع الحفاظ على قابلية قراءة المستند.",
   "compress.level": "مستوى الضغط",
   "compress.level.lossless": "بدون فقد (البنية فقط)",
   "compress.level.recommended": "توازن موصى به",
@@ -6363,8 +6357,6 @@ The tool page names the service before anything is sent.`,
   "organize.selected": "سيتم تصدير {count} صفحة",
   "organize.reset": "استعادة الترتيب الأصلي",
   // -------------------------------------------------------------- 5 rotate
-  "tools.rotate-pdf.name": "تدوير PDF",
-  "tools.rotate-pdf.desc": "أدر الصفحات ٩٠ أو ١٨٠ أو ٢٧٠ درجة.",
   "rotate.angle": "زاوية الدوران",
   "rotate.applyTo": "تطبيق على",
   "rotate.perPage": "تدوير صفحات محددة",
@@ -7057,10 +7049,8 @@ function lf(e) {
 const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx", "doc"], hc = [
   { id: "split-pdf", slug: "split-pdf", category: "organize", icon: "split", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["extract", "separate", "تقسيم", "استخراج"] },
   { id: "organize-pdf", slug: "organize-pdf", category: "organize", icon: "organize", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["reorder", "delete pages", "ترتيب", "حذف"] },
-  { id: "rotate-pdf", slug: "rotate-pdf", category: "organize", icon: "rotate", accept: j, multiple: !1, order: 4, processing: "local", keywords: ["turn", "landscape", "تدوير"] },
   { id: "crop-pdf", slug: "crop-pdf", category: "organize", icon: "crop", accept: j, multiple: !1, order: 5, processing: "local", keywords: ["trim", "margins", "قص"] },
   { id: "page-numbers", slug: "page-numbers", category: "organize", icon: "numbers", accept: j, multiple: !1, order: 6, processing: "local", keywords: ["numbering", "footer", "ترقيم"] },
-  { id: "compress-pdf", slug: "compress-pdf", category: "optimize", icon: "compress", accept: j, multiple: !1, order: 1, processing: "local", keywords: ["reduce size", "shrink", "ضغط", "تصغير"] },
   { id: "repair-pdf", slug: "repair-pdf", category: "optimize", icon: "repair", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["fix", "corrupt", "إصلاح"] },
   { id: "protect-pdf", slug: "protect-pdf", category: "optimize", icon: "lock", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["password", "encrypt", "حماية", "كلمة مرور"] },
   { id: "unlock-pdf", slug: "unlock-pdf", category: "optimize", icon: "unlock", accept: j, multiple: !1, order: 4, processing: "local", keywords: ["remove password", "decrypt", "فتح", "إزالة كلمة المرور"] },
@@ -7136,9 +7126,7 @@ function Ga() {
 }
 const df = {
   "split-pdf": z.lazy(() => import("./SplitTool-DQ87HpAX.js")),
-  "compress-pdf": z.lazy(() => import("./CompressTool-U6iwKg5Z.js")),
   "organize-pdf": z.lazy(() => import("./OrganizeTool-eH-aFvxq.js")),
-  "rotate-pdf": z.lazy(() => import("./RotateTool-BSpNSKbG.js")),
   "crop-pdf": z.lazy(() => import("./CropTool-DcNj3iCS.js")),
   "page-numbers": z.lazy(() => import("./PageNumbersTool-4kTId4R1.js")),
   "watermark-pdf": z.lazy(() => import("./WatermarkTool-Bk10u3pj.js")),

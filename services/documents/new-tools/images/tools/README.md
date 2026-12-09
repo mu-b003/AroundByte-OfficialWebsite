@@ -22,8 +22,8 @@ The 29 slugs:
 
 | Category | Slugs |
 | --- | --- |
-| Organize | `split-pdf`, `organize-pdf`, `rotate-pdf`, `crop-pdf`, `page-numbers` |
-| Optimize | `compress-pdf`, `repair-pdf`, `protect-pdf`, `unlock-pdf`, `pdf-to-pdfa` |
+| Organize | `split-pdf`, `organize-pdf`, `crop-pdf`, `page-numbers` |
+| Optimize | `repair-pdf`, `protect-pdf`, `unlock-pdf`, `pdf-to-pdfa` |
 | Convert from PDF | `pdf-to-word`, `pdf-to-pptx`, `pdf-to-excel`, `pdf-to-jpg`, `ocr-pdf`, `translate-pdf` |
 | Convert to PDF | `jpg-to-pdf`, `word-to-pdf`, `ppt-to-pdf`, `excel-to-pdf`, `html-to-pdf` |
 | Advanced | `edit-pdf`, `sign-pdf`, `redact-pdf`, `scan-to-pdf`, `compare-pdf`, `pdf-forms`, `watermark-pdf` |
