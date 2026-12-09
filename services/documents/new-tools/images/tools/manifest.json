@@ -11,30 +11,6 @@
     "width": 512,
     "height": 512
   },
-  "crop-pdf.webp": {
-    "hash": "a160660b788479f6",
-    "bytes": 29318,
-    "width": 512,
-    "height": 512
-  },
-  "crop-pdf.png": {
-    "hash": "ae7038f1dd3a493a",
-    "bytes": 36801,
-    "width": 512,
-    "height": 512
-  },
-  "page-numbers.webp": {
-    "hash": "5ae4565c9cf98b00",
-    "bytes": 27686,
-    "width": 512,
-    "height": 512
-  },
-  "page-numbers.png": {
-    "hash": "4881878b023ea867",
-    "bytes": 33345,
-    "width": 512,
-    "height": 512
-  },
   "repair-pdf.webp": {
     "hash": "0a5afc1884f77c2b",
     "bytes": 31064,
@@ -119,18 +95,6 @@
     "width": 512,
     "height": 512
   },
-  "pdf-to-jpg.webp": {
-    "hash": "5d85cf25c791068b",
-    "bytes": 28520,
-    "width": 512,
-    "height": 512
-  },
-  "pdf-to-jpg.png": {
-    "hash": "908e01605653032c",
-    "bytes": 35559,
-    "width": 512,
-    "height": 512
-  },
   "ocr-pdf.webp": {
     "hash": "ce4a6e293529282b",
     "bytes": 28736,
@@ -152,18 +116,6 @@
   "translate-pdf.png": {
     "hash": "ed974608b6c75cb9",
     "bytes": 35908,
-    "width": 512,
-    "height": 512
-  },
-  "jpg-to-pdf.webp": {
-    "hash": "a23d8cd1d2158b7b",
-    "bytes": 29466,
-    "width": 512,
-    "height": 512
-  },
-  "jpg-to-pdf.png": {
-    "hash": "0e1b0aeff6a6d1cd",
-    "bytes": 37127,
     "width": 512,
     "height": 512
   },
@@ -284,18 +236,6 @@
   "pdf-forms.png": {
     "hash": "8af2009f1ca6ea5b",
     "bytes": 35080,
-    "width": 512,
-    "height": 512
-  },
-  "watermark-pdf.webp": {
-    "hash": "302524f6c3b34af3",
-    "bytes": 31740,
-    "width": 512,
-    "height": 512
-  },
-  "watermark-pdf.png": {
-    "hash": "bec5f3d7cafe0e15",
-    "bytes": 41222,
     "width": 512,
     "height": 512
   }

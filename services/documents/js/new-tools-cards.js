@@ -7,27 +7,6 @@ export const NEW_TOOL_CARDS = [
     "descAr": "استخرج صفحات أو نطاقات، أو قسّم المستند إلى ملفات منفصلة."
   },
   {
-    "id": "crop-pdf",
-    "en": "Crop PDF",
-    "descEn": "Trim margins away with a visual crop box.",
-    "ar": "قص PDF",
-    "descAr": "أزل الهوامش بإطار قص مرئي."
-  },
-  {
-    "id": "page-numbers",
-    "en": "Page Numbers",
-    "descEn": "Stamp page numbers with a custom format, position and range.",
-    "ar": "أرقام الصفحات",
-    "descAr": "أضف أرقام صفحة بتنسيق وموضع ونطاق مخصص."
-  },
-  {
-    "id": "watermark-pdf",
-    "en": "Watermark PDF",
-    "descEn": "Stamp text or an image over your pages.",
-    "ar": "علامة مائية",
-    "descAr": "ضع نصًا أو صورة فوق صفحاتك."
-  },
-  {
     "id": "protect-pdf",
     "en": "Protect PDF",
     "descEn": "Add a password and restrict printing, copying or editing.",
@@ -75,20 +54,6 @@ export const NEW_TOOL_CARDS = [
     "descEn": "Pull tables and text out of a PDF into a spreadsheet.",
     "ar": "تحويل PDF إلى إكسل",
     "descAr": "استخرج الجداول والنص من PDF إلى جدول بيانات."
-  },
-  {
-    "id": "pdf-to-jpg",
-    "en": "PDF to JPG",
-    "descEn": "Convert pages into images at the resolution you need.",
-    "ar": "تحويل PDF إلى صور",
-    "descAr": "حوّل الصفحات إلى صور بالدقة التي تحتاجها."
-  },
-  {
-    "id": "jpg-to-pdf",
-    "en": "JPG to PDF",
-    "descEn": "Turn photos and images into a single PDF.",
-    "ar": "تحويل الصور إلى PDF",
-    "descAr": "اجمع الصور والصور الفوتوغرافية في ملف PDF واحد."
   },
   {
     "id": "word-to-pdf",

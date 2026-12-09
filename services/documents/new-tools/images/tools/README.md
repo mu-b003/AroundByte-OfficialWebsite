@@ -1,6 +1,6 @@
 # Tool illustrations
 
-Flat gold line art for the 29 tools of AroundByte Documents Studio. These files
+Flat gold line art for the 20 tools of AroundByte Documents Studio. These files
 are exactly what `<ToolArt slug="…" />` (see `src/components/ToolArt.tsx`) loads
 on the home page, in the tools index, in search results and on each tool page.
 
@@ -18,15 +18,15 @@ The app tries `/images/tools/<slug>.webp` first and falls back to
 `/images/tools/<slug>.png`. If both are missing it draws its built-in vector
 icon instead, so a missing file never breaks a page.
 
-The 29 slugs:
+The 20 slugs:
 
 | Category | Slugs |
 | --- | --- |
-| Organize | `split-pdf`, `crop-pdf`, `page-numbers` |
+| Organize | `split-pdf` |
 | Optimize | `repair-pdf`, `protect-pdf`, `unlock-pdf`, `pdf-to-pdfa` |
-| Convert from PDF | `pdf-to-word`, `pdf-to-pptx`, `pdf-to-excel`, `pdf-to-jpg`, `ocr-pdf`, `translate-pdf` |
-| Convert to PDF | `jpg-to-pdf`, `word-to-pdf`, `ppt-to-pdf`, `excel-to-pdf`, `html-to-pdf` |
-| Advanced | `edit-pdf`, `sign-pdf`, `redact-pdf`, `scan-to-pdf`, `compare-pdf`, `pdf-forms`, `watermark-pdf` |
+| Convert from PDF | `pdf-to-word`, `pdf-to-pptx`, `pdf-to-excel`, `ocr-pdf`, `translate-pdf` |
+| Convert to PDF | `word-to-pdf`, `ppt-to-pdf`, `excel-to-pdf`, `html-to-pdf` |
+| Advanced | `edit-pdf`, `sign-pdf`, `redact-pdf`, `scan-to-pdf`, `compare-pdf`, `pdf-forms` |
 
 `manifest.json` records the SHA-256 and byte size of every generated file. The
 generator uses it to detect files that were replaced by hand (see below). You

@@ -61,18 +61,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://documents.aroundbyte.com/tools/crop-pdf</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://documents.aroundbyte.com/tools/page-numbers</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://documents.aroundbyte.com/tools/repair-pdf</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -115,12 +103,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://documents.aroundbyte.com/tools/pdf-to-jpg</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://documents.aroundbyte.com/tools/ocr-pdf</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -128,12 +110,6 @@
   </url>
   <url>
     <loc>https://documents.aroundbyte.com/tools/translate-pdf</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://documents.aroundbyte.com/tools/jpg-to-pdf</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -198,10 +174,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://documents.aroundbyte.com/tools/watermark-pdf</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-</urlset>
+  </urlset>

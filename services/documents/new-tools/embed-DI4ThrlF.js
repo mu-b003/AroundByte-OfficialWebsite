@@ -5734,23 +5734,17 @@ const $p = {
   "rotate.applyTo": "Apply to",
   "rotate.perPage": "Rotate individual pages",
   // ---------------------------------------------------------------- 6 crop
-  "tools.crop-pdf.name": "Crop PDF",
-  "tools.crop-pdf.desc": "Trim margins away with a visual crop box.",
   "crop.hint": "Draw a box on the preview. The same area is applied to the pages you choose.",
   "crop.applyAll": "Apply to every page",
   "crop.applyCurrent": "This page only",
   "crop.reset": "Clear selection",
   // --------------------------------------------------------- 7 page numbers
-  "tools.page-numbers.name": "Page Numbers",
-  "tools.page-numbers.desc": "Stamp page numbers with a custom format, position and range.",
   "numbers.position": "Position",
   "numbers.format": "Format",
   "numbers.template": "Custom format",
   "numbers.templateHint": "Use {n} for the page and {N} for the total",
   "numbers.arabicNotice": "Arabic-only labels are rendered with a correct text layer, so they can be copied and searched. Mixed Arabic and English, or Arabic with Western digits on the same line, is not supported yet and may render or extract in the wrong order.",
   // ------------------------------------------------------------ 8 watermark
-  "tools.watermark-pdf.name": "Watermark PDF",
-  "tools.watermark-pdf.desc": "Stamp text or an image over your pages.",
   "watermark.type": "Watermark type",
   "watermark.type.text": "Text",
   "watermark.type.image": "Image",
@@ -5818,13 +5812,9 @@ const $p = {
   "toExcel.report": "{tables} table(s), {rows} row(s).",
   "toExcel.noTables": "No tables were detected, so the text layer was exported instead.",
   // -------------------------------------------------------------- 16 to jpg
-  "tools.pdf-to-jpg.name": "PDF to JPG",
-  "tools.pdf-to-jpg.desc": "Convert pages into images at the resolution you need.",
   "toImage.format": "Image format",
   "toImage.zipNote": "Multiple pages are delivered as a ZIP.",
   // -------------------------------------------------------------- 17 images
-  "tools.jpg-to-pdf.name": "JPG to PDF",
-  "tools.jpg-to-pdf.desc": "Turn photos and images into a single PDF.",
   "fromImage.pageSize.fit": "Fit to image",
   "fromImage.scale": "Image scale",
   // --------------------------------------------------------------- 18 word
@@ -6361,23 +6351,17 @@ The tool page names the service before anything is sent.`,
   "rotate.applyTo": "تطبيق على",
   "rotate.perPage": "تدوير صفحات محددة",
   // ---------------------------------------------------------------- 6 crop
-  "tools.crop-pdf.name": "قص PDF",
-  "tools.crop-pdf.desc": "أزل الهوامش بإطار قص مرئي.",
   "crop.hint": "ارسم إطارًا على المعاينة. تُطبَّق المنطقة نفسها على الصفحات التي تختارها.",
   "crop.applyAll": "تطبيق على كل الصفحات",
   "crop.applyCurrent": "هذه الصفحة فقط",
   "crop.reset": "مسح التحديد",
   // --------------------------------------------------------- 7 page numbers
-  "tools.page-numbers.name": "أرقام الصفحات",
-  "tools.page-numbers.desc": "أضف أرقام صفحة بتنسيق وموضع ونطاق مخصص.",
   "numbers.position": "الموضع",
   "numbers.format": "التنسيق",
   "numbers.template": "تنسيق مخصص",
   "numbers.templateHint": "استخدم {n} للصفحة و{N} للمجموع",
   "numbers.arabicNotice": "تُعرض التسميات العربية وحدها بطبقة نص صحيحة، لذا يمكن نسخها والبحث فيها. أما خلط العربية والإنجليزية، أو العربية مع الأرقام الغربية، في السطر نفسه فغير مدعوم حاليًا وقد يظهر أو يُستخرج بترتيب مختلف.",
   // ------------------------------------------------------------ 8 watermark
-  "tools.watermark-pdf.name": "علامة مائية",
-  "tools.watermark-pdf.desc": "ضع نصًا أو صورة فوق صفحاتك.",
   "watermark.type": "نوع العلامة",
   "watermark.type.text": "نص",
   "watermark.type.image": "صورة",
@@ -6445,13 +6429,9 @@ The tool page names the service before anything is sent.`,
   "toExcel.report": "{tables} جدول و{rows} صفًا.",
   "toExcel.noTables": "لم تُكتشف جداول، فصُدِّرت طبقة النص بدلًا منها.",
   // -------------------------------------------------------------- 16 to jpg
-  "tools.pdf-to-jpg.name": "تحويل PDF إلى صور",
-  "tools.pdf-to-jpg.desc": "حوّل الصفحات إلى صور بالدقة التي تحتاجها.",
   "toImage.format": "صيغة الصورة",
   "toImage.zipNote": "تُقدَّم الصفحات المتعددة في ملف مضغوط ZIP.",
   // -------------------------------------------------------------- 17 images
-  "tools.jpg-to-pdf.name": "تحويل الصور إلى PDF",
-  "tools.jpg-to-pdf.desc": "اجمع الصور والصور الفوتوغرافية في ملف PDF واحد.",
   "fromImage.pageSize.fit": "بمقاس الصورة",
   "fromImage.scale": "مقياس الصورة",
   // --------------------------------------------------------------- 18 word
@@ -7049,8 +7029,6 @@ function lf(e) {
 const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx", "doc"], hc = [
   { id: "split-pdf", slug: "split-pdf", category: "organize", icon: "split", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["extract", "separate", "تقسيم", "استخراج"] },
 
-  { id: "crop-pdf", slug: "crop-pdf", category: "organize", icon: "crop", accept: j, multiple: !1, order: 5, processing: "local", keywords: ["trim", "margins", "قص"] },
-  { id: "page-numbers", slug: "page-numbers", category: "organize", icon: "numbers", accept: j, multiple: !1, order: 6, processing: "local", keywords: ["numbering", "footer", "ترقيم"] },
   { id: "repair-pdf", slug: "repair-pdf", category: "optimize", icon: "repair", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["fix", "corrupt", "إصلاح"] },
   { id: "protect-pdf", slug: "protect-pdf", category: "optimize", icon: "lock", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["password", "encrypt", "حماية", "كلمة مرور"] },
   { id: "unlock-pdf", slug: "unlock-pdf", category: "optimize", icon: "unlock", accept: j, multiple: !1, order: 4, processing: "local", keywords: ["remove password", "decrypt", "فتح", "إزالة كلمة المرور"] },
@@ -7058,10 +7036,8 @@ const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx",
   { id: "pdf-to-word", slug: "pdf-to-word", category: "convert-from", icon: "to-word", accept: j, multiple: !1, order: 1, processing: "local", keywords: ["docx", "editable", "وورد"] },
   { id: "pdf-to-pptx", slug: "pdf-to-pptx", category: "convert-from", icon: "to-ppt", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["powerpoint", "slides", "بوربوينت"] },
   { id: "pdf-to-excel", slug: "pdf-to-excel", category: "convert-from", icon: "to-excel", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["xlsx", "tables", "اكسل", "جداول"] },
-  { id: "pdf-to-jpg", slug: "pdf-to-jpg", category: "convert-from", icon: "to-image", accept: j, multiple: !1, order: 4, processing: "local", keywords: ["png", "image", "صور"] },
   { id: "ocr-pdf", slug: "ocr-pdf", category: "convert-from", icon: "ocr", accept: j, multiple: !1, order: 5, processing: "local-wasm", keywords: ["scan", "text recognition", "arabic", "تعرف", "نص"] },
   { id: "translate-pdf", slug: "translate-pdf", category: "convert-from", icon: "translate", accept: j, multiple: !1, order: 6, processing: "external-optional", keywords: ["arabic", "english", "ترجمة"] },
-  { id: "jpg-to-pdf", slug: "jpg-to-pdf", category: "convert-to", icon: "from-image", accept: Xa, multiple: !0, order: 1, processing: "local", keywords: ["photo", "images", "صور"] },
   { id: "word-to-pdf", slug: "word-to-pdf", category: "convert-to", icon: "from-word", accept: af, multiple: !1, order: 2, processing: "local", keywords: ["docx", "doc", "وورد"] },
   { id: "ppt-to-pdf", slug: "ppt-to-pdf", category: "convert-to", icon: "from-ppt", accept: ["pptx", "ppt"], multiple: !1, order: 3, processing: "local", keywords: ["powerpoint", "slides"] },
   { id: "excel-to-pdf", slug: "excel-to-pdf", category: "convert-to", icon: "from-excel", accept: ["xlsx", "xls"], multiple: !1, order: 4, processing: "local", keywords: ["xlsx", "spreadsheet", "اكسل"] },
@@ -7072,7 +7048,6 @@ const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx",
   { id: "scan-to-pdf", slug: "scan-to-pdf", category: "advanced", icon: "scan", accept: Xa, multiple: !0, order: 4, processing: "local", keywords: ["camera", "capture", "ماسح"] },
   { id: "compare-pdf", slug: "compare-pdf", category: "advanced", icon: "compare", accept: j, multiple: !0, order: 5, processing: "local", keywords: ["diff", "differences", "مقارنة"] },
   { id: "pdf-forms", slug: "pdf-forms", category: "advanced", icon: "forms", accept: j, multiple: !1, order: 6, processing: "local", keywords: ["fill", "fields", "نموذج", "حقول"] },
-  { id: "watermark-pdf", slug: "watermark-pdf", category: "advanced", icon: "watermark", accept: j, multiple: !1, order: 7, processing: "local", keywords: ["stamp", "draft", "علامة مائية"] }
 ], gf = new Map(hc.map((e) => [e.id, e])), sf = new Map(hc.map((e) => [e.slug, e]));
 function he(e, t, r) {
   let n = document.head.querySelector(`meta[${e}="${t}"]`);
@@ -7127,9 +7102,6 @@ function Ga() {
 const df = {
   "split-pdf": z.lazy(() => import("./SplitTool-DQ87HpAX.js")),
 
-  "crop-pdf": z.lazy(() => import("./CropTool-DcNj3iCS.js")),
-  "page-numbers": z.lazy(() => import("./PageNumbersTool-4kTId4R1.js")),
-  "watermark-pdf": z.lazy(() => import("./WatermarkTool-Bk10u3pj.js")),
   "protect-pdf": z.lazy(() => import("./ProtectTool-C0MFhxpL.js")),
   "unlock-pdf": z.lazy(() => import("./UnlockTool-C_4h-goX.js")),
   "repair-pdf": z.lazy(() => import("./RepairTool-BnquvJi2.js")),
@@ -7137,8 +7109,6 @@ const df = {
   "pdf-to-word": z.lazy(() => import("./PdfToWordTool-Bzj69Uo6.js")),
   "pdf-to-pptx": z.lazy(() => import("./PdfToPptxTool-De_FubOI.js")),
   "pdf-to-excel": z.lazy(() => import("./PdfToExcelTool-Q2-8x3uE.js")),
-  "pdf-to-jpg": z.lazy(() => import("./PdfToImageTool-P1O9Xtl3.js")),
-  "jpg-to-pdf": z.lazy(() => import("./ImagesToPdfTool-u1ZKwkQZ.js")),
   "word-to-pdf": z.lazy(() => import("./WordToPdfTool-BioRh5Eg.js")),
   "ppt-to-pdf": z.lazy(() => import("./PptToPdfTool-Bp5qYJkK.js")),
   "excel-to-pdf": z.lazy(() => import("./ExcelToPdfTool-CGDKQ4xX.js")),
@@ -7196,3 +7166,4 @@ export {
   yf as t,
   mc as u
 };
+
