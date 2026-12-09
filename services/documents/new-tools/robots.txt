@@ -1,0 +1,10 @@
+# AroundByte Documents Studio — https://documents.aroundbyte.com
+# All pages are public and crawlable.
+User-agent: *
+Allow: /
+Disallow:
+
+# Crawl-delay is intentionally omitted (not supported by Google/Bing and slows
+# down legitimate crawlers on other engines).
+
+Sitemap: https://documents.aroundbyte.com/sitemap.xml

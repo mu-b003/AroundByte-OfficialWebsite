@@ -1,0 +1,13 @@
+# Cloudflare Pages redirects — SPA fallback.
+#
+# The app is a client-side single-page app: Cloudflare (like Vite's dev server
+# and `vite preview`) resolves real files in the output directory BEFORE it
+# evaluates these rules. Files such as /sitemap.xml, /robots.txt, /_headers,
+# /favicon.svg, /images/**, /brand/** and /fonts/** therefore continue to be
+# served as themselves and are never swallowed by the fallback below.
+#
+# Keep this rule last: Cloudflare Pages applies the first matching rule.
+/*    /index.html   200
+
+# Explicit "leave these alone" entries are not needed (and would be redundant)
+# precisely because of the static-file-first order described above.
