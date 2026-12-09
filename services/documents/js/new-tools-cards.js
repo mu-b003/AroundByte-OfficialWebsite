@@ -1,12 +1,5 @@
 export const NEW_TOOL_CARDS = [
   {
-    "id": "merge-pdf",
-    "en": "Merge PDF",
-    "descEn": "Combine several PDFs into one document, in the order you choose.",
-    "ar": "دمج PDF",
-    "descAr": "اجمع عدة ملفات PDF في مستند واحد بالترتيب الذي تختاره."
-  },
-  {
     "id": "split-pdf",
     "en": "Split PDF",
     "descEn": "Pull out pages or ranges, or split a document into separate PDFs.",

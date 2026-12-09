@@ -5697,8 +5697,6 @@ var Bp = us.exports, cc, qa = Bp;
 cc = qa.createRoot, qa.hydrateRoot;
 const $p = {
   // ---------------------------------------------------------------- 1 merge
-  "tools.merge-pdf.name": "Merge PDF",
-  "tools.merge-pdf.desc": "Combine several PDFs into one document, in the order you choose.",
   "merge.hint": "Drag files to reorder them before merging.",
   "merge.outputName": "Merged document",
   // ---------------------------------------------------------------- 2 split
@@ -6330,8 +6328,6 @@ The tool page names the service before anything is sent.`,
   "fromWord.legacy": "This is a legacy Word (.doc) file, which can’t be read. Open it in Word or LibreOffice and save it as .docx, then convert again."
 }, Qp = {
   // ---------------------------------------------------------------- 1 merge
-  "tools.merge-pdf.name": "دمج PDF",
-  "tools.merge-pdf.desc": "اجمع عدة ملفات PDF في مستند واحد بالترتيب الذي تختاره.",
   "merge.hint": "اسحب الملفات لإعادة ترتيبها قبل الدمج.",
   "merge.outputName": "المستند المدمج",
   // ---------------------------------------------------------------- 2 split
@@ -7059,7 +7055,6 @@ function lf(e) {
   };
 }
 const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx", "doc"], hc = [
-  { id: "merge-pdf", slug: "merge-pdf", category: "organize", icon: "merge", accept: j, multiple: !0, order: 1, processing: "local", keywords: ["combine", "join", "دمج", "ضم"] },
   { id: "split-pdf", slug: "split-pdf", category: "organize", icon: "split", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["extract", "separate", "تقسيم", "استخراج"] },
   { id: "organize-pdf", slug: "organize-pdf", category: "organize", icon: "organize", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["reorder", "delete pages", "ترتيب", "حذف"] },
   { id: "rotate-pdf", slug: "rotate-pdf", category: "organize", icon: "rotate", accept: j, multiple: !1, order: 4, processing: "local", keywords: ["turn", "landscape", "تدوير"] },
@@ -7140,7 +7135,6 @@ function Ga() {
   ] });
 }
 const df = {
-  "merge-pdf": z.lazy(() => import("./MergeTool-BqrCvjg9.js")),
   "split-pdf": z.lazy(() => import("./SplitTool-DQ87HpAX.js")),
   "compress-pdf": z.lazy(() => import("./CompressTool-U6iwKg5Z.js")),
   "organize-pdf": z.lazy(() => import("./OrganizeTool-eH-aFvxq.js")),

@@ -1,16 +1,4 @@
 {
-  "merge-pdf.webp": {
-    "hash": "de0011de77bd1116",
-    "bytes": 27866,
-    "width": 512,
-    "height": 512
-  },
-  "merge-pdf.png": {
-    "hash": "178bf0a0c448411a",
-    "bytes": 33284,
-    "width": 512,
-    "height": 512
-  },
   "split-pdf.webp": {
     "hash": "6eea42ccd54adf74",
     "bytes": 28946,

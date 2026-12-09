@@ -22,7 +22,7 @@ The 29 slugs:
 
 | Category | Slugs |
 | --- | --- |
-| Organize | `merge-pdf`, `split-pdf`, `organize-pdf`, `rotate-pdf`, `crop-pdf`, `page-numbers` |
+| Organize | `split-pdf`, `organize-pdf`, `rotate-pdf`, `crop-pdf`, `page-numbers` |
 | Optimize | `compress-pdf`, `repair-pdf`, `protect-pdf`, `unlock-pdf`, `pdf-to-pdfa` |
 | Convert from PDF | `pdf-to-word`, `pdf-to-pptx`, `pdf-to-excel`, `pdf-to-jpg`, `ocr-pdf`, `translate-pdf` |
 | Convert to PDF | `jpg-to-pdf`, `word-to-pdf`, `ppt-to-pdf`, `excel-to-pdf`, `html-to-pdf` |
@@ -71,7 +71,7 @@ Keep this consistent with the existing set:
 ## Replacing an illustration
 
 Drop a replacement image with the **same filename** (for example
-`merge-pdf.webp`) into this folder. That is all the app needs: it picks the file
+`split-pdf.webp`) into this folder. That is all the app needs: it picks the file
 up on the next request, and you do not have to touch any code or i18n strings.
 
 - Match the requirements above (512 × 512, transparent background, no text,
