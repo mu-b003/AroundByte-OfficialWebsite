@@ -7031,7 +7031,6 @@ const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx",
 
   { id: "protect-pdf", slug: "protect-pdf", category: "optimize", icon: "lock", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["password", "encrypt", "حماية", "كلمة مرور"] },
   { id: "unlock-pdf", slug: "unlock-pdf", category: "optimize", icon: "unlock", accept: j, multiple: !1, order: 4, processing: "local", keywords: ["remove password", "decrypt", "فتح", "إزالة كلمة المرور"] },
-  { id: "pdf-to-pdfa", slug: "pdf-to-pdfa", category: "optimize", icon: "archive", accept: j, multiple: !1, order: 5, processing: "local", keywords: ["archive", "iso", "أرشفة"] },
   { id: "pdf-to-word", slug: "pdf-to-word", category: "convert-from", icon: "to-word", accept: j, multiple: !1, order: 1, processing: "local", keywords: ["docx", "editable", "وورد"] },
   { id: "pdf-to-pptx", slug: "pdf-to-pptx", category: "convert-from", icon: "to-ppt", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["powerpoint", "slides", "بوربوينت"] },
   { id: "pdf-to-excel", slug: "pdf-to-excel", category: "convert-from", icon: "to-excel", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["xlsx", "tables", "اكسل", "جداول"] },
@@ -7099,7 +7098,6 @@ const df = {
 
   "protect-pdf": z.lazy(() => import("./ProtectTool-C0MFhxpL.js")),
   "unlock-pdf": z.lazy(() => import("./UnlockTool-C_4h-goX.js")),
-  "pdf-to-pdfa": z.lazy(() => import("./PdfaTool-DtVeUJAj.js")),
   "pdf-to-word": z.lazy(() => import("./PdfToWordTool-Bzj69Uo6.js")),
   "pdf-to-pptx": z.lazy(() => import("./PdfToPptxTool-De_FubOI.js")),
   "pdf-to-excel": z.lazy(() => import("./PdfToExcelTool-Q2-8x3uE.js")),

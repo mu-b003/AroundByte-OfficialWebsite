@@ -21,13 +21,6 @@ export const NEW_TOOL_CARDS = [
     "descAr": "أزل الحماية عن مستند يمكنك فتحه بالفعل."
   },
   {
-    "id": "pdf-to-pdfa",
-    "en": "PDF to PDF/A",
-    "descEn": "Prepare a document for long-term archiving.",
-    "ar": "تحويل إلى PDF/A",
-    "descAr": "جهّز مستندًا للأرشفة طويلة الأمد."
-  },
-  {
     "id": "pdf-to-word",
     "en": "PDF to Word",
     "descEn": "Turn a PDF into an editable Word document.",
