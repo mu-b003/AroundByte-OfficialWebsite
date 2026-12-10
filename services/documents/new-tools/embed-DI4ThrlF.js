@@ -7029,15 +7029,12 @@ function lf(e) {
 const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx", "doc"], hc = [
   { id: "split-pdf", slug: "split-pdf", category: "organize", icon: "split", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["extract", "separate", "تقسيم", "استخراج"] },
 
-  { id: "repair-pdf", slug: "repair-pdf", category: "optimize", icon: "repair", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["fix", "corrupt", "إصلاح"] },
   { id: "protect-pdf", slug: "protect-pdf", category: "optimize", icon: "lock", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["password", "encrypt", "حماية", "كلمة مرور"] },
   { id: "unlock-pdf", slug: "unlock-pdf", category: "optimize", icon: "unlock", accept: j, multiple: !1, order: 4, processing: "local", keywords: ["remove password", "decrypt", "فتح", "إزالة كلمة المرور"] },
   { id: "pdf-to-pdfa", slug: "pdf-to-pdfa", category: "optimize", icon: "archive", accept: j, multiple: !1, order: 5, processing: "local", keywords: ["archive", "iso", "أرشفة"] },
   { id: "pdf-to-word", slug: "pdf-to-word", category: "convert-from", icon: "to-word", accept: j, multiple: !1, order: 1, processing: "local", keywords: ["docx", "editable", "وورد"] },
   { id: "pdf-to-pptx", slug: "pdf-to-pptx", category: "convert-from", icon: "to-ppt", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["powerpoint", "slides", "بوربوينت"] },
   { id: "pdf-to-excel", slug: "pdf-to-excel", category: "convert-from", icon: "to-excel", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["xlsx", "tables", "اكسل", "جداول"] },
-  { id: "ocr-pdf", slug: "ocr-pdf", category: "convert-from", icon: "ocr", accept: j, multiple: !1, order: 5, processing: "local-wasm", keywords: ["scan", "text recognition", "arabic", "تعرف", "نص"] },
-  { id: "translate-pdf", slug: "translate-pdf", category: "convert-from", icon: "translate", accept: j, multiple: !1, order: 6, processing: "external-optional", keywords: ["arabic", "english", "ترجمة"] },
   { id: "word-to-pdf", slug: "word-to-pdf", category: "convert-to", icon: "from-word", accept: af, multiple: !1, order: 2, processing: "local", keywords: ["docx", "doc", "وورد"] },
   { id: "ppt-to-pdf", slug: "ppt-to-pdf", category: "convert-to", icon: "from-ppt", accept: ["pptx", "ppt"], multiple: !1, order: 3, processing: "local", keywords: ["powerpoint", "slides"] },
   { id: "excel-to-pdf", slug: "excel-to-pdf", category: "convert-to", icon: "from-excel", accept: ["xlsx", "xls"], multiple: !1, order: 4, processing: "local", keywords: ["xlsx", "spreadsheet", "اكسل"] },
@@ -7046,8 +7043,6 @@ const j = ["pdf"], Xa = ["image-jpeg", "image-png", "image-webp"], af = ["docx",
   { id: "sign-pdf", slug: "sign-pdf", category: "advanced", icon: "sign", accept: j, multiple: !1, order: 2, processing: "local", keywords: ["signature", "توقيع"] },
   { id: "redact-pdf", slug: "redact-pdf", category: "advanced", icon: "redact", accept: j, multiple: !1, order: 3, processing: "local", keywords: ["black out", "remove text", "حجب"] },
   { id: "scan-to-pdf", slug: "scan-to-pdf", category: "advanced", icon: "scan", accept: Xa, multiple: !0, order: 4, processing: "local", keywords: ["camera", "capture", "ماسح"] },
-  { id: "compare-pdf", slug: "compare-pdf", category: "advanced", icon: "compare", accept: j, multiple: !0, order: 5, processing: "local", keywords: ["diff", "differences", "مقارنة"] },
-  { id: "pdf-forms", slug: "pdf-forms", category: "advanced", icon: "forms", accept: j, multiple: !1, order: 6, processing: "local", keywords: ["fill", "fields", "نموذج", "حقول"] },
 ], gf = new Map(hc.map((e) => [e.id, e])), sf = new Map(hc.map((e) => [e.slug, e]));
 function he(e, t, r) {
   let n = document.head.querySelector(`meta[${e}="${t}"]`);
@@ -7104,7 +7099,6 @@ const df = {
 
   "protect-pdf": z.lazy(() => import("./ProtectTool-C0MFhxpL.js")),
   "unlock-pdf": z.lazy(() => import("./UnlockTool-C_4h-goX.js")),
-  "repair-pdf": z.lazy(() => import("./RepairTool-BnquvJi2.js")),
   "pdf-to-pdfa": z.lazy(() => import("./PdfaTool-DtVeUJAj.js")),
   "pdf-to-word": z.lazy(() => import("./PdfToWordTool-Bzj69Uo6.js")),
   "pdf-to-pptx": z.lazy(() => import("./PdfToPptxTool-De_FubOI.js")),
@@ -7117,10 +7111,6 @@ const df = {
   "sign-pdf": z.lazy(() => import("./SignTool-jddv3TYG.js")),
   "redact-pdf": z.lazy(() => import("./RedactTool-CrAUiSoA.js")),
   "scan-to-pdf": z.lazy(() => import("./ScanTool-CsEvR_K8.js")),
-  "ocr-pdf": z.lazy(() => import("./OcrTool-Bcg3oime.js")),
-  "compare-pdf": z.lazy(() => import("./CompareTool-nyfsSkCF.js")),
-  "pdf-forms": z.lazy(() => import("./FormsTool-BOaeemXE.js")),
-  "translate-pdf": z.lazy(() => import("./TranslateTool-BTLntdtY.js"))
 };
 function pf({ slug: e }) {
   const { t } = mc();

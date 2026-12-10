@@ -21,13 +21,6 @@ export const NEW_TOOL_CARDS = [
     "descAr": "أزل الحماية عن مستند يمكنك فتحه بالفعل."
   },
   {
-    "id": "repair-pdf",
-    "en": "Repair PDF",
-    "descEn": "Recover damaged documents and rebuild their structure.",
-    "ar": "إصلاح PDF",
-    "descAr": "استعد المستندات التالفة وأعد بناء بنيتها."
-  },
-  {
     "id": "pdf-to-pdfa",
     "en": "PDF to PDF/A",
     "descEn": "Prepare a document for long-term archiving.",
@@ -111,32 +104,4 @@ export const NEW_TOOL_CARDS = [
     "ar": "مسح إلى PDF",
     "descAr": "التقط الصفحات بالكاميرا واصنع ملف PDF نظيفًا."
   },
-  {
-    "id": "ocr-pdf",
-    "en": "OCR PDF",
-    "descEn": "Recognise text in scans, in Arabic or English.",
-    "ar": "التعرف الضوئي",
-    "descAr": "تعرّف على النص في المسوحات بالعربية أو الإنجليزية."
-  },
-  {
-    "id": "compare-pdf",
-    "en": "Compare PDF",
-    "descEn": "See exactly what changed between two documents.",
-    "ar": "مقارنة PDF",
-    "descAr": "اعرف بالضبط ما تغيّر بين مستندين."
-  },
-  {
-    "id": "pdf-forms",
-    "en": "PDF Forms",
-    "descEn": "Fill existing forms or add new fields to any PDF.",
-    "ar": "نماذج PDF",
-    "descAr": "املأ النماذج الموجودة أو أضف حقولًا جديدة لأي PDF."
-  },
-  {
-    "id": "translate-pdf",
-    "en": "Translate PDF",
-    "descEn": "Translate a document between Arabic and English.",
-    "ar": "ترجمة PDF",
-    "descAr": "ترجم مستندًا بين العربية والإنجليزية."
-  }
 ];

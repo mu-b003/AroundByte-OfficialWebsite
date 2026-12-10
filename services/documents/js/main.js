@@ -9,15 +9,13 @@ import {pdfToJpg,pdfToPng} from './tools/pdf-to-image.js';
 import {home,settings,about,applyTheme} from './tools/pages.js';
 import * as recent from './tools/recent.js';
 import * as compress from './tools/compress.js';
-import * as sign from './tools/sign.js';
-import * as redact from './tools/redact.js';
 
 import * as border from './tools/border.js';
 import * as crop from './tools/crop.js';
 import './strings.js';
 import {appendToolContent} from './tool-content.js';
 import {NEW_TOOL_CARDS} from './new-tools-cards.js';
-const TOOLS=[home,img,mrg,org,ext,crop,rotate,watermark,numbers,metadata,pdfToJpg,pdfToPng,compress,sign,redact,border,recent,settings,about];
+const TOOLS=[home,img,mrg,org,ext,crop,rotate,watermark,numbers,metadata,pdfToJpg,pdfToPng,compress,border,recent,settings,about];
 applyTheme();
 const current=()=>TOOLS.find(x=>x.id===location.hash.slice(1))||TOOLS[0];
 let activeTool=null;
