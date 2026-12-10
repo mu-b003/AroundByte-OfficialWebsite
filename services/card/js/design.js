@@ -16,11 +16,11 @@ export function codeDefaults(tpl,orient,sides){
 export function newDesign(tplId,orient,sides,size){
   const tp=byId(tplId);
   return {id:null,name:'',tplId,orient,sides,size:size||mkSize('cr80'),palette:'p0',cardLang:lang(),values:{},custom:[],photo:{data:null,zoom:1,ox:0,oy:0},logo:{data:null},side:'front',zoom:100,guides:false,
-    colors:{},fontFam:'',hide:{},labels:{en:{},ar:{}},style:{},xf:{photo:{dx:0,dy:0,sc:1},logo:{dx:0,dy:0,sc:1}},codes:codeDefaults(tp,orient,sides)};
+    colors:{},fontFam:'',hide:{},labels:{en:{},ar:{}},style:{},xf:{photo:{dx:0,dy:0,sc:1},logo:{dx:0,dy:0,sc:1}},codes:codeDefaults(tp,orient,sides),ov:{},added:[]};
 }
 /* Designs saved before the code engine existed keep codes:null (legacy rendering) until the user opts in. */
 export const fromSaved=d=>{const b=newDesign(d.tplId,d.orient,d.sides,d.size);const e={...b,...d,side:'front'};if(!('codes' in d))e.codes=null;
-  e.xf={photo:{...b.xf.photo,...(d.xf&&d.xf.photo)},logo:{...b.xf.logo,...(d.xf&&d.xf.logo)}};e.labels={en:{},ar:{},...(d.labels||{})};return e};
+  e.xf={photo:{...b.xf.photo,...(d.xf&&d.xf.photo)},logo:{...b.xf.logo,...(d.xf&&d.xf.logo)}};e.labels={en:{},ar:{},...(d.labels||{})};e.ov=d.ov||{};e.added=d.added||[];return e};
 
 /* Direct link to a template: #t/<id>[?o=portrait&s=1&z=90x60] opens that template's start dialog. */
 export const tplLink=(id,{orient,sides,size}={})=>{const q=new URLSearchParams();if(orient)q.set('o',orient);if(sides)q.set('s',sides);if(size&&size.id&&size.id!=='custom')q.set('z',size.id);

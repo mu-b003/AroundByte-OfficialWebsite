@@ -7,6 +7,7 @@ import {SIZES} from './render.js';
 import {S} from './state.js';
 import {renderCard,pngBlob,jpgBlob,cardsPdf,sheetPdf,sheetLayout,slotXY,A4} from './export.js';
 import {saveDesign} from './store.js';
+import * as ce from './canvas-edit.js';
 
 let view,raf=0,onResize;
 const ED=()=>S.ED,tpl=()=>byId(S.ED.tplId),sample=()=>CATS[tpl().cat].sample;
@@ -20,31 +21,34 @@ function viewState(real){
   /* optional details (teacher, parent, …) are only printed when the user typed a value; they join the user's own custom rows */
   const extras=tpl().fields.filter(f=>f.side==='extra'&&!e.hide[f.k]&&(e.values[f.k]||'').trim()).map(f=>({l:lb[f.k]||f['l'+(lg==='ar'?'a':'e')],v:e.values[f.k]}));
   const rows=[...extras,...e.custom.filter(c=>c.l||c.v)];
-  return {palette:e.palette,colors:e.colors,fontFam:e.fontFam,cardLang:lg,sides:e.sides,values:v,custom:real||rows.length?rows:sm.custom,photoImg:e.photoImg,photo:e.photo,logoImg:e.logoImg,hide:e.hide,labels:e.labels,style:e.style,xf:e.xf,codes:e.codes};
+  return {palette:e.palette,colors:e.colors,fontFam:e.fontFam,cardLang:lg,sides:e.sides,values:v,custom:real||rows.length?rows:sm.custom,photoImg:e.photoImg,photo:e.photo,logoImg:e.logoImg,hide:e.hide,labels:e.labels,style:e.style,xf:e.xf,codes:e.codes,ov:e.ov,added:e.added,imgs:e.imgObjs};
 }
 async function hydrate(){const e=ED();
   if(e.photo.data&&!e.photoImg)try{e.photoImg=await loadImage(e.photo.data)}catch{e.photo.data=null}
-  if(e.logo.data&&!e.logoImg)try{e.logoImg=await loadImage(e.logo.data)}catch{e.logo.data=null}}
+  if(e.logo.data&&!e.logoImg)try{e.logoImg=await loadImage(e.logo.data)}catch{e.logo.data=null}
+  e.imgObjs=e.imgObjs||{};for(const a of e.added||[])if(a.k==='img'&&a.data&&!e.imgObjs[a.id])try{e.imgObjs[a.id]=await loadImage(a.data)}catch{}}
 function redraw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
   const cv=$('#cv',view);if(!cv)return;const e=ED(),{W,H}=dims(e.orient,e.size),px=10;cv.width=Math.round(W*px);cv.height=Math.round(H*px);
   const st=$('#stage',view),avail=Math.max(200,st.clientWidth-28),base=Math.min(avail,W>H?640:360)*(e.zoom/100);cv.style.width=base+'px';cv.style.height=base*H/W+'px';
   cv.style.borderRadius=(3.18/W*base)+'px';
-  draw(cv.getContext('2d'),{tpl:tpl(),orient:e.orient,side:e.side,px,ph:true,round:true,guides:e.guides,size:e.size,state:viewState(false)})})}
+  const hits=[];draw(cv.getContext('2d'),{tpl:tpl(),orient:e.orient,side:e.side,px,ph:true,round:true,guides:e.guides,size:e.size,state:viewState(false),hits});
+  const ow=$('#cvwrap',view);if(ow){ow.style.width=cv.style.width;ow.style.height=cv.style.height;ow.style.borderRadius=cv.style.borderRadius}ce.afterDraw(hits)})}
 
 /* ---------- mount ---------- */
 export function mount(v){
   view=v;const e=ED();if(e.sides===1)e.side='front';
-  view.innerHTML=`<div class="work"><div><div class="ed-bar" id="bar"></div><div class="stage" id="stage"><canvas id="cv" role="img" aria-label="${esc(tpl().name[lang()])}"></canvas></div><div class="cfg" id="cfg"></div></div><aside class="panel" id="panel"></aside></div>`;
-  bar();panel();hydrate().then(redraw);redraw();
+  view.innerHTML=`<div class="work"><div><div class="ed-bar" id="bar"></div><div class="stage" id="stage"><div class="cvwrap" id="cvwrap"><canvas id="cv" role="img" aria-label="${esc(tpl().name[lang()])}"></canvas><div class="ce-ov" id="selov"></div></div></div><div class="cfg" id="cfg"></div></div><aside class="panel" id="panel"></aside></div>`;
+  ce.attach({ED,tpl,view:()=>view,redraw,panel,bar,hydrate});bar();panel();hydrate().then(redraw);redraw();
   onResize=()=>redraw();window.addEventListener('resize',onResize);
 }
-export function unmount(){cancelAnimationFrame(raf);window.removeEventListener('resize',onResize)}
+export function unmount(){ce.detach();cancelAnimationFrame(raf);window.removeEventListener('resize',onResize)}
 
 function bar(){const e=ED();
   $('#bar',view).innerHTML=(e.sides===2?`<div class="seg" role="tablist"><button data-side="front" class="${e.side==='front'?'on':''}">${t('front')}</button><button data-side="back" class="${e.side==='back'?'on':''}">${t('back')}</button></div>`:'')+
-   `<span class="sp"></span><button class="btn ghost" id="cplink" title="${t('copyTplLink')}">${ICON.link}<span>${t('copyLink')}</span></button><label class="check-row"><input type="checkbox" id="guides" ${e.guides?'checked':''}>${t('showSafe')}</label><label style="flex-direction:row;align-items:center;gap:8px">${t('viewZoom')}<input type="range" id="zoom" min="50" max="200" step="5" value="${e.zoom}"></label>`;
+   ce.barHtml()+`<span class="sp"></span><button class="btn ghost" id="cplink" title="${t('copyTplLink')}">${ICON.link}<span>${t('copyLink')}</span></button><label class="check-row"><input type="checkbox" id="guides" ${e.guides?'checked':''}>${t('showSafe')}</label><label style="flex-direction:row;align-items:center;gap:8px">${t('viewZoom')}<input type="range" id="zoom" min="50" max="200" step="5" value="${e.zoom}"></label>`;
   const o=t(e.orient),s=e.sides===2?t('double'):t('single'),{W,H}=dims(e.orient,e.size);$('#cfg',view).innerHTML=t('printCfg',{o,s,mm:t('mm'),sz:`${+W.toFixed(1)} × ${+H.toFixed(1)}`})+(e.sides===2?` · <b>${t('editingSide',{s:t(e.side)})}</b>`:'');
-  $$('[data-side]',view).forEach(b=>b.onclick=()=>{e.side=b.dataset.side;bar();panel();redraw()});
+  $$('[data-side]',view).forEach(b=>b.onclick=()=>{e.side=b.dataset.side;ce.setSide();bar();panel();redraw()});
+  ce.afterBar();
   $('#cplink',view).onclick=async()=>toast(t(await copyText(tplLink(e.tplId,{orient:e.orient,sides:e.sides,size:e.size}))?'linkCopied':'linkFailed'),'ok');
   $('#guides',view).onchange=x=>{e.guides=x.target.checked;redraw()};$('#zoom',view).oninput=x=>{e.zoom=+x.target.value;redraw()};
 }
@@ -99,7 +103,7 @@ function sizeHtml(){const e=ED(),z=e.size;
 function panel(){const e=ED(),tp=tpl(),p=$('#panel',view),front=e.side==='front';
   const fields=tp.fields.filter(f=>front?(f.side!=='back'&&f.side!=='extra'):f.side==='back'),extras=tp.fields.filter(f=>f.side==='extra');
   const optHtml=!extras.length?'':e.sides===2?(front?'':`<div class="sec"><h2>${t('optDetails')}</h2><div class="hint">${t('optNote')}</div>${extras.map(fieldHtml).join('')}</div>`):(front?`<div class="sec"><h2>${t('optDetails')}</h2><div class="hint">${t('optSingle')}</div></div>`:'');
-  p.innerHTML=`<div class="sec"><h2>${t('setup')}</h2><label>${t('designName')}<input id="dname" value="${esc(e.name)}" maxlength="60" placeholder="${esc(tp.name[lang()])}"></label>
+  p.innerHTML=ce.panelHtml()+`<div class="sec"><h2>${t('setup')}</h2><label>${t('designName')}<input id="dname" value="${esc(e.name)}" maxlength="60" placeholder="${esc(tp.name[lang()])}"></label>
    <label>${t('orientation')}${seg('orient',[['landscape',t('landscape')],['portrait',t('portrait')]],e.orient)}</label>
    <label>${t('sides')}${seg('sides',[[1,t('single')],[2,t('double')]],e.sides)}</label>${sizeHtml()}
    <label>${t('cardLang')}${seg('cl',[['en','English'],['ar','العربية']],e.cardLang)}</label><div class="hint">${t('cardLangNote')}</div></div>
@@ -107,7 +111,7 @@ function panel(){const e=ED(),tp=tpl(),p=$('#panel',view),front=e.side==='front'
   <div class="sec"><h2>${front?t('frontDetails'):t('backDetails')}</h2>${front?'':`<div class="hint">${t('sharedHint')}</div>`}${fields.map(fieldHtml).join('')}</div>${optHtml}`+
   (front?photoHtml():'')+codesHtml()+(front?(e.sides!==2?customHtml():''):customHtml())+
   `<div class="sec"><div class="hint">${t('savedNote')}</div><button class="btn" id="save">${t('save')}</button><button class="btn pri" id="exp">${t('export')}</button></div>`;
-  wire(p);
+  wire(p);ce.afterPanel();
 }
 const setPath=(o,path,v)=>{const ks=path.split('.');let r=o;ks.slice(0,-1).forEach(k=>r=r[k]=r[k]||{});r[ks.at(-1)]=v};
 function wire(p){const e=ED();
@@ -153,7 +157,7 @@ async function save(){const e=ED();
   try{const tp=tpl(),{W,H}=dims(e.orient,e.size),c=document.createElement('canvas'),px=4;c.width=W*px;c.height=H*px;
     draw(c.getContext('2d'),{tpl:tp,orient:e.orient,side:'front',px,ph:true,round:true,size:e.size,state:viewState(false)});
     if(!e.id)e.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-    await saveDesign({id:e.id,name:e.name,tplId:e.tplId,orient:e.orient,sides:e.sides,size:e.size,palette:e.palette,colors:e.colors,fontFam:e.fontFam,cardLang:e.cardLang,values:e.values,custom:e.custom,photo:e.photo,logo:e.logo,hide:e.hide,labels:e.labels,style:e.style,xf:e.xf,codes:e.codes,updated:Date.now(),thumb:c.toDataURL('image/png')});
+    await saveDesign({id:e.id,name:e.name,tplId:e.tplId,orient:e.orient,sides:e.sides,size:e.size,palette:e.palette,colors:e.colors,fontFam:e.fontFam,cardLang:e.cardLang,values:e.values,custom:e.custom,photo:e.photo,logo:e.logo,hide:e.hide,labels:e.labels,style:e.style,xf:e.xf,codes:e.codes,ov:e.ov,added:e.added,updated:Date.now(),thumb:c.toDataURL('image/png')});
     toast(t('saved'),'ok')}catch(err){toast(t('failed')+': '+err.message,'err')}}
 
 /* ---------- export / print ---------- */
