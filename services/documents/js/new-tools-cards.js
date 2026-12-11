@@ -21,55 +21,6 @@ export const NEW_TOOL_CARDS = [
     "descAr": "أزل الحماية عن مستند يمكنك فتحه بالفعل."
   },
   {
-    "id": "pdf-to-word",
-    "en": "PDF to Word",
-    "descEn": "Turn a PDF into an editable Word document.",
-    "ar": "تحويل PDF إلى وورد",
-    "descAr": "حوّل PDF إلى مستند وورد قابل للتعديل."
-  },
-  {
-    "id": "pdf-to-pptx",
-    "en": "PDF to PowerPoint",
-    "descEn": "Make one slide per page, editable or picture-perfect.",
-    "ar": "تحويل PDF إلى بوربوينت",
-    "descAr": "اجعل لكل صفحة شريحة، قابلة للتعديل أو مطابقة تمامًا."
-  },
-  {
-    "id": "pdf-to-excel",
-    "en": "PDF to Excel",
-    "descEn": "Pull tables and text out of a PDF into a spreadsheet.",
-    "ar": "تحويل PDF إلى إكسل",
-    "descAr": "استخرج الجداول والنص من PDF إلى جدول بيانات."
-  },
-  {
-    "id": "word-to-pdf",
-    "en": "Word to PDF",
-    "descEn": "Convert DOCX and DOC documents into PDF.",
-    "ar": "تحويل وورد إلى PDF",
-    "descAr": "حوّل مستندات DOCX و DOC إلى PDF."
-  },
-  {
-    "id": "ppt-to-pdf",
-    "en": "PowerPoint to PDF",
-    "descEn": "Convert presentations into PDF pages.",
-    "ar": "تحويل بوربوينت إلى PDF",
-    "descAr": "حوّل العروض التقديمية إلى صفحات PDF."
-  },
-  {
-    "id": "excel-to-pdf",
-    "en": "Excel to PDF",
-    "descEn": "Print workbooks to PDF with readable columns.",
-    "ar": "تحويل إكسل إلى PDF",
-    "descAr": "اطبع جداول البيانات إلى PDF بأعمدة مقروءة."
-  },
-  {
-    "id": "html-to-pdf",
-    "en": "HTML to PDF",
-    "descEn": "Convert HTML files or web pages into a PDF.",
-    "ar": "تحويل HTML إلى PDF",
-    "descAr": "حوّل ملفات HTML أو صفحات الويب إلى PDF."
-  },
-  {
     "id": "edit-pdf",
     "en": "Edit PDF",
     "descEn": "Add text, images, shapes and freehand drawings.",
@@ -96,5 +47,5 @@ export const NEW_TOOL_CARDS = [
     "descEn": "Capture pages with a camera and build a clean PDF.",
     "ar": "مسح إلى PDF",
     "descAr": "التقط الصفحات بالكاميرا واصنع ملف PDF نظيفًا."
-  },
+  }
 ];

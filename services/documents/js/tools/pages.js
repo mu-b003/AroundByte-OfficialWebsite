@@ -27,7 +27,7 @@ export const home={id:'home',titleKey:'homeTitle',descKey:'homeDesc',icon:ICON.h
       <img class="tile-art" src="assets/tool-cards/${ART[x.id]}" alt="" loading="eager" decoding="async">
       <span class="tile-copy"><b>${t(x.titleKey)}</b><small>${t(x.descKey)}</small></span>
     </a>`:`<a class="tile tool-tile tool-tile-text" href="#${x.id}"><span class="tile-copy"><b>${t(x.titleKey)}</b><small>${t(x.descKey)}</small></span></a>`).join('');
-    const newCards=NEW_TOOL_CARDS.map(x=>{const name=lang()==='ar'?x.ar:x.en;const desc=lang()==='ar'?x.descAr:x.descEn;return `<a class="tile tool-tile" href="#new-tool:${x.id}" aria-label="${name}: ${desc}"><img class="tile-art" src="assets/tool-cards/new-${x.id}.webp" alt="" loading="lazy" decoding="async"><span class="tile-copy"><b>${name}</b><small>${desc}</small></span></a>`}).join('');
+    const newCards=NEW_TOOL_CARDS.map(x=>{const name=lang()==='ar'?x.ar:x.en;const desc=lang()==='ar'?x.descAr:x.descEn;return `<a class="tile tool-tile" href="#new-tool:${x.id}" aria-label="${name}: ${desc}"><img class="tile-art" src="assets/tool-cards/new-${x.id}.png" alt="" loading="lazy" decoding="async"><span class="tile-copy"><b>${name}</b><small>${desc}</small></span></a>`}).join('');
     root.innerHTML=`<div class="tiles">${oldCards}${newCards}</div>`;
   }};
 export const settings={id:'settings',titleKey:'setTitle',descKey:'setDesc',icon:ICON.gear,
