@@ -4,7 +4,6 @@
   const activePage = path === "" ? "index.html" : path;
   const navItems = [
     { href: "index.html", label: "Home", key: "index.html" },
-    { href: "designs.html", label: "Ready-made Designs", key: "designs.html" },
     { href: "artwork.html", label: "Artwork", key: "artwork.html" },
     { href: "frames.html", label: "Frames", key: "frames.html" },
   ];

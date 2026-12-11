@@ -1,0 +1,12 @@
+AroundByte Art Studio — delivery archive instructions
+
+1. Extract AroundByte-Art-Studio-Core.zip into a new folder.
+2. Extract each AroundByte-Art-Studio-References-*.zip into the SAME folder.
+3. When prompted, preserve the existing folder structure and merge folders.
+4. The reference archives restore the original PNG files under:
+   art/assets/images/artworks/MyArt1/ through MyArt5/
+
+The core archive contains the complete updated static project, the 600-entry SVG catalog,
+the editor/catalog changes, contact sheets, and validation reports.
+The four reference archives contain the original high-resolution reference PNGs that were
+kept separate to make the delivery easier to download.

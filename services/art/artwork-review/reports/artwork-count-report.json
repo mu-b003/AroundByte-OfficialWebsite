@@ -1,0 +1,30 @@
+{
+  "catalog_total": 600,
+  "categories": {
+    "Botanical": 100,
+    "Abstract": 100,
+    "Geometric": 100,
+    "Line art": 100,
+    "Landscape": 100,
+    "Ornamental": 100
+  },
+  "unique_ids": 600,
+  "unique_titles": 600,
+  "unique_filenames": 600,
+  "missing_svg_paths": 0,
+  "invalid_svg_xml": 0,
+  "invalid_canvas_dimensions": 0,
+  "svg_render_failures": 0,
+  "editable_region_minimum": 2,
+  "editable_region_maximum": 109,
+  "legacy_source_files_preserved_byte_for_byte": {
+    "olive-branch-study.svg": true,
+    "drift-fields.svg": true,
+    "prism-lines.svg": true,
+    "line-bloom.svg": true,
+    "dune-horizon.svg": true,
+    "sunburst-medallion.svg": true
+  },
+  "catalog_default_canvas": "1024 × 1536",
+  "legacy_originals_preserved_outside_catalog": 6
+}

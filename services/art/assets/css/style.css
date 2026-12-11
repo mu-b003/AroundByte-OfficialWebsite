@@ -437,11 +437,6 @@ html[data-theme="dark"] a:hover { color: #f4c900; }
  .hero-frame{border-width:3px;padding:3px}
 }
 
-/* Dedicated ready-made designs page */
-.collection-page-section{padding-top:58px;min-height:calc(100vh - 260px)}
-@media(max-width:600px){.collection-page-section{padding-top:34px}}
-
-
 /* Sticky footer: keep it at the viewport bottom on short pages,
    while allowing normal document flow on longer pages. */
 html, body {
@@ -1449,38 +1444,10 @@ html[dir="ltr"] .main-nav {
   .template-status { font-size: 9px; padding: 4px 5px; }
 }
 
-/* READY-MADE GALLERY - NATURAL IMAGE SIZING */
-#design-grid .preview-trigger {
-  height: auto !important;
-  aspect-ratio: auto !important;
-  padding: 0;
-  background: #f4ead8;
-  overflow: hidden;
-}
-
-#design-grid .preview-trigger img {
-  display: block;
-  width: 100%;
-  height: auto !important;
-  max-height: none;
-  object-fit: contain;
-  padding: 0;
-}
-
-@media (max-width: 600px) {
-  #design-grid .preview-trigger {
-    height: auto !important;
-  }
-}
 /* GALLERY - SHARP CORNERS FOR ARTWORK */
 #design-grid > *,
 #design-grid .preview-trigger,
 #design-grid .preview-trigger img,
 #design-grid img {
     border-radius: 0 !important;
-}
-/* READY-MADE DESIGNS - REMOVE SECTION BACKGROUND */
-#design-gallery.collection-page-section {
-    background: transparent !important;
-    background-color: transparent !important;
 }

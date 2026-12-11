@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536" role="img" aria-labelledby="title desc"><title id="title">Radial Structure — X Edition 099</title><desc id="desc">Radial Structure — X Edition 099: original editable geometric vector composition.</desc><rect data-region="background" width="1024" height="1536" fill="#242629"/>
+<rect x="76" y="76" width="872" height="1384" fill="none" stroke="#9da99b" stroke-width="2" opacity=".42"/>
+<path d="M 362 250 L 512 350 L 662 250 L 512 410 Z" data-region="chevrons" fill="#d8b46a"/>
+<path d="M 297 380 L 512 480 L 727 380 L 512 540 Z" data-region="chevrons" fill="#9da99b"/>
+<path d="M 232 510 L 512 610 L 792 510 L 512 670 Z" data-region="chevrons" fill="#efe8d8"/>
+<path d="M 167 640 L 512 740 L 857 640 L 512 800 Z" data-region="chevrons" fill="#a96f57"/>
+<path d="M 102 770 L 512 870 L 922 770 L 512 930 Z" data-region="chevrons" fill="#d8b46a"/>
+<path d="M 37 900 L 512 1000 L 987 900 L 512 1060 Z" data-region="chevrons" fill="#9da99b"/>
+<path d="M -28 1030 L 512 1130 L 1052 1030 L 512 1190 Z" data-region="chevrons" fill="#efe8d8"/>
+<path d="M -93 1160 L 512 1260 L 1117 1160 L 512 1320 Z" data-region="chevrons" fill="#a96f57"/>
+<path d="M -158 1290 L 512 1390 L 1182 1290 L 512 1450 Z" data-region="chevrons" fill="#d8b46a"/>
+<g id="curated-composition" opacity=".94"><path d="M795.0 973.0 L649.9 1242.6 L415.1 1139.6 L415.1 806.4 L649.9 703.4 Z" fill="none" stroke="#f0e6d4" stroke-width="6" data-region="geometric-structure" /><path d="M842.8 1018.5 L632.6 1318.1 L356.6 1140.8 L396.2 731.6 L696.7 656.1 Z" fill="none" stroke="#b66f59" stroke-width="13" data-region="geometric-structure" /><path d="M960.0 1107.7 L606.0 1496.0 L223.0 1161.6 L340.3 566.5 L795.7 533.2 Z" fill="none" stroke="#b66f59" stroke-width="9" data-region="geometric-structure" /><rect x="648" y="392" width="122" height="200" rx="13" fill="#d1a66f" data-region="planes" opacity=".65" transform="rotate(3 709.0 492.0)"/><rect x="373" y="879" width="70" height="117" rx="4" fill="#a6a17e" data-region="planes" opacity=".65" transform="rotate(25 408.0 937.5)"/><rect x="158" y="1040" width="95" height="210" rx="20" fill="#b66f59" data-region="planes" opacity=".65" transform="rotate(-31 205.5 1145.0)"/><rect x="424" y="638" width="141" height="81" rx="17" fill="#d1a66f" data-region="planes" opacity=".65" transform="rotate(17 494.5 678.5)"/><rect x="335" y="646" width="128" height="75" rx="21" fill="#344b52" data-region="planes" opacity=".65" transform="rotate(19 399.0 683.5)"/></g></svg>
