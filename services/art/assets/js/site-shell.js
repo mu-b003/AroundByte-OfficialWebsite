@@ -17,7 +17,7 @@
   header.className = "site-header";
   header.innerHTML = `
     <a class="brand" href="/index.html" aria-label="AroundByte home">
-      <img class="brand-logo" src="/assets/logo-aroundbyte.webp" alt="AroundByte">
+      <img class="brand-logo" src="/assets/aroundbyte-logo.png" alt="AroundByte">
       <span class="ab-studio-tag" data-en="Art Studio" data-ar="استوديو الفن">Art Studio</span>
     </a>
     <button class="menu-toggle icon-control" type="button" aria-label="Open navigation" aria-expanded="false">${icon.menu}</button>

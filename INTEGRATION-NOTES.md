@@ -152,7 +152,7 @@ bar was **removed** and its function **merged directly into each studio's
 own header**:
 
 - Every studio's own unique logo image was replaced with the shared
-  AroundByte logo (`assets/logo-aroundbyte.webp`), and that logo is now
+  AroundByte logo (`assets/aroundbyte-logo.png`), and that logo is now
   the actual "go home" link (`href="/index.html"`), consistent with what
   the separate bar used to do.
 - A small `.ab-studio-tag` label (e.g. "QRcode Studio") sits next to the
