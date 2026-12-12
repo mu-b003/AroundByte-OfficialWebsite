@@ -9,8 +9,8 @@ export const SIZES=[{id:'cr80',w:85.6,h:54},{id:'90x60',w:90,h:60},{id:'100x70',
 /* Physical card size in mm for an orientation. size = {w,h} (landscape dims); omitted = CR80. */
 export const dims=(o,s)=>{const w=(s&&s.w)||CARD.w,h=(s&&s.h)||CARD.h;return o==='portrait'?{W:h,H:w}:{W:w,H:h}};
 export const pxmm=dpi=>dpi/25.4;
-const FONT={sans:'Inter',serif:'"Playfair Display"',disp:'"Space Grotesk"'};
-export const FONT_FACES=['400 12px Inter','500 12px Inter','600 12px Inter','700 12px Inter','400 12px "Noto Sans Arabic"','500 12px "Noto Sans Arabic"','600 12px "Noto Sans Arabic"','700 12px "Noto Sans Arabic"','600 12px "Playfair Display"','700 12px "Playfair Display"','500 12px "Space Grotesk"','700 12px "Space Grotesk"'];
+const FONT={sans:'Nunito',serif:'"Playfair Display"',disp:'"Space Grotesk"'};
+export const FONT_FACES=['400 12px Nunito','500 12px Nunito','600 12px Nunito','700 12px Nunito','400 12px Tajawal','500 12px Tajawal','700 12px Tajawal','600 12px "Playfair Display"','700 12px "Playfair Display"','500 12px "Space Grotesk"','700 12px "Space Grotesk"'];
 export const loadFonts=()=>Promise.all(FONT_FACES.map(f=>document.fonts.load(f,'Aa أب'))).then(()=>document.fonts.ready);
 const AR=/[\u0600-\u06FF]/;
 const col=(p,c)=>(c&&p[c])||c||'#000';
@@ -152,7 +152,7 @@ function txt(ctx,e,K,over){
   const sty0=(!isLabel&&key&&st.style&&st.style[key])||{},xs=e.xs,sty=xs?{...sty0,...xs}:sty0; // xs = per-element overrides from the element editor; they win over field-level style
   if(xs&&xs.up&&!AR.test(s))s=s.toUpperCase();
   let sz=e.s*(sty0.s||1)*.3528*S;const base=sz,ff=FONT[(xs&&xs.f)||K.fontFam||sty.f||e.f||'sans'],wt=sty.wt||e.wt||500,rtl=AR.test(s);
-  const setf=()=>{ctx.font=`${wt} ${sz}px ${ff},"Noto Sans Arabic",sans-serif`};
+  const setf=()=>{ctx.font=`${wt} ${sz}px ${ff},"Tajawal",sans-serif`};
   ctx.direction=rtl?'rtl':'ltr';ctx.textBaseline='middle';ctx.fillStyle=sty.c||col(P,e.c||'tx');
   const ls=(xs&&xs.ls!==undefined)?xs.ls:e.ls;if('letterSpacing' in ctx)ctx.letterSpacing=(!rtl&&ls)?ls*S/3+'px':'0px';
   setf();const maxw=e.w*S;let al=sty.al||e.al||'left';if(M)al=al==='left'?'right':al==='right'?'left':al;
@@ -180,7 +180,7 @@ function logo(ctx,e0,st,P,S,X,ph,V){
   const e={...e0,...box(e0,st.xf&&st.xf.logo)},x=X(e.x,e.w),y=e.y*S,w=e.w*S,h=e.h*S,im=st.logoImg;
   if(im){const sc=Math.min(w/im.width,h/im.height);ctx.drawImage(im,x+(w-im.width*sc)/2,y+(h-im.height*sc)/2,im.width*sc,im.height*sc)}
   else if(ph){const r=Math.min(w,h)/2;ctx.strokeStyle=col(P,e.c||'c');ctx.lineWidth=.45*S;ctx.beginPath();ctx.arc(x+w/2,y+h/2,r*.92,0,7);ctx.stroke();
-    ctx.fillStyle=col(P,e.c||'c');ctx.font=`700 ${r*1.05}px Inter,"Noto Sans Arabic",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';ctx.fillText((V.org||'A').trim().charAt(0),x+w/2,y+h/2+r*.05)}
+    ctx.fillStyle=col(P,e.c||'c');ctx.font=`700 ${r*1.05}px Nunito,"Tajawal",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';ctx.fillText((V.org||'A').trim().charAt(0),x+w/2,y+h/2+r*.05)}
 }
 
 /* Added image element: its own picture (st.imgs[id]); contain (default) never crops or distorts, cover fills the frame. */
