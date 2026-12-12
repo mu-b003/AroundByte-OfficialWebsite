@@ -77,7 +77,7 @@ a.btn{text-decoration:none}
 .back-btn{display:inline-flex;margin-bottom:14px}
 .check-row{flex-direction:row;align-items:center}
 .cam{aspect-ratio:auto;height:min(62vw,340px)}
-:root[data-theme=light] .brand-logo{filter:drop-shadow(0 0 1px rgba(0,0,0,.6)) drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.brand-logo{filter:drop-shadow($1)}
 
 /* Small reserved ad area; intentionally contains no ad code. */
 .ad-slot{width:100%;min-height:82px;margin:8px auto 18px;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(255,200,0,.18);border-radius:10px;color:var(--mu);font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}

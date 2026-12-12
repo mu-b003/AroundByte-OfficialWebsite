@@ -20,7 +20,7 @@ reqMissing:'Complete the required fields: {f}',download:'Download',preparing:'Pr
 dTitle:'My Designs',dDesc:'Designs saved in this browser. Nothing is uploaded.',dEmpty:'No saved designs yet',dEmptySub:'Choose a template, design a card and press “Save design”.',open:'Open',delete:'Delete',confirmDelete:'Delete this design?',updated:'Updated {d}',unnamed:'Untitled design',
 badType:'Unsupported file type. Use PNG, JPG, WebP, GIF, BMP or SVG.',tooBig:'File is larger than 15 MB.',badImg:'This image could not be read.',failed:'Something went wrong',noDesign:'Choose a template first.',
 privacy:'Everything is processed in your browser. Photos and designs are never uploaded.',
-setTitle:'Settings',setLang:'Language',setTheme:'Theme',dark:'Dark',light:'Light',
+setTitle:'Settings',setLang:'Language',
 abTitle:'About Card Studio',abP1:'AroundByte Card Studio is a browser-based studio for professional student, employee and institutional ID cards. Pick a structured template, enter the details, add a photograph and logo, and export print-ready files.',abP2:'Cards use the CR80 size (85.6 × 54 mm), 300 DPI output, optional 2 mm bleed, and A4 sheets with correct front/back ordering for double-sided printing.',abP3:'Bulk creation from CSV and Excel is being added next; the template and data model already support it.',
 mm:'mm'
 },ar:{
@@ -44,7 +44,7 @@ reqMissing:'أكمل الحقول المطلوبة: {f}',download:'تنزيل',p
 dTitle:'تصاميمي',dDesc:'التصاميم المحفوظة في هذا المتصفح. لا يتم رفع أي شيء.',dEmpty:'لا توجد تصاميم محفوظة بعد',dEmptySub:'اختر قالبًا وصمّم بطاقة ثم اضغط «حفظ التصميم».',open:'فتح',delete:'حذف',confirmDelete:'هل تريد حذف هذا التصميم؟',updated:'آخر تعديل {d}',unnamed:'تصميم بدون اسم',
 badType:'نوع الملف غير مدعوم. استخدم PNG أو JPG أو WebP أو GIF أو BMP أو SVG.',tooBig:'حجم الملف أكبر من 15 ميغابايت.',badImg:'تعذر قراءة هذه الصورة.',failed:'حدث خطأ ما',noDesign:'اختر قالبًا أولًا.',
 privacy:'تتم المعالجة كلها داخل متصفحك. لا يتم رفع الصور أو التصاميم أبدًا.',
-setTitle:'الإعدادات',setLang:'اللغة',setTheme:'المظهر',dark:'داكن',light:'فاتح',
+setTitle:'الإعدادات',setLang:'اللغة',
 abTitle:'عن استوديو البطاقات',abP1:'AroundByte Card Studio استوديو داخل المتصفح لإنشاء بطاقات هوية احترافية للطلاب والموظفين والمؤسسات. اختر قالبًا منظمًا وأدخل البيانات وأضف الصورة والشعار ثم صدّر ملفات جاهزة للطباعة.',abP2:'تستخدم البطاقات مقاس CR80 (85.6 × 54 مم) وجودة 300 DPI و2 مم قص اختياري، وأوراق A4 بترتيب صحيح للأوجه عند الطباعة على الوجهين.',abP3:'سيُضاف الإنشاء الجماعي من CSV وExcel لاحقًا؛ وبنية القوالب والبيانات جاهزة له.',
 mm:'مم'}};
 let L=localStorage.getItem('abcs-lang')||'en';

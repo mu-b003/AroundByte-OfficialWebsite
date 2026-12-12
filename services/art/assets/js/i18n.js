@@ -33,7 +33,7 @@
     "All designs":"كل التصاميم","Preview":"معاينة","Download":"تحميل","Load more":"عرض المزيد","The artwork library could not be loaded. Please refresh the page.":"تعذّر تحميل مكتبة الأعمال الفنية. يرجى تحديث الصفحة.",
 
     "Home":"الرئيسية","About Us":"من نحن","Privacy Policy":"سياسة الخصوصية","Terms of Use":"شروط الاستخدام","Disclaimer":"إخلاء المسؤولية","Contact":"اتصل بنا",
-    "Dark mode":"الوضع الداكن","Light mode":"الوضع الفاتح","Switch to light mode":"التبديل إلى الوضع الفاتح","Switch to dark mode":"التبديل إلى الوضع الداكن","Change language":"تغيير اللغة",
+    "Change language":"تغيير اللغة",
     "A creative product in the AroundByte family.":"منتج إبداعي من عائلة AroundByte.","Back to top":"العودة إلى الأعلى",
     "About AroundByte Art Studio":"حول AroundByte Art Studio","About AroundByte Art Studio | AroundByte Art Studio":"حول AroundByte Art Studio | AroundByte Art Studio",
     "AroundByte Art Studio is a creative project in the AroundByte family, focused on digital artwork and creative experiences.":"AroundByte Art Studio مشروع إبداعي ضمن عائلة AroundByte، يركز على الأعمال الفنية الرقمية والتجارب الإبداعية.",

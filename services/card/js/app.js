@@ -130,10 +130,10 @@ async function designs(view){
   $$('[data-del]',view).forEach(b=>b.onclick=async()=>{if(confirm(t('confirmDelete'))){await deleteDesign(b.dataset.del);designs(view)}});
 }
 function settings(view){
-  head(t('setTitle'),'');const th=root.dataset.theme||'dark';
-  view.innerHTML=`<div class="panel plain"><label>${t('setLang')}<select id="sl"><option value="en">English</option><option value="ar">العربية</option></select></label><label>${t('setTheme')}<select id="st"><option value="dark">${t('dark')}</option><option value="light">${t('light')}</option></select></label></div>`;
-  $('#sl').value=lang();$('#st').value=th;$('#sl').onchange=e=>{setLang(e.target.value);render('lang')};
-  $('#st').onchange=e=>{root.dataset.theme=e.target.value;localStorage.setItem('abcs-theme',e.target.value)};
+  head(t('setTitle'),'');
+  view.innerHTML=`<div class="panel plain"><label>${t('setLang')}<select id="sl"><option value="en">English</option><option value="ar">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</option></select></label></div>`;
+  $('#sl').value=lang();
+  $('#sl').onchange=e=>{setLang(e.target.value);render('lang')};
 }
 const about=view=>{head(t('abTitle'),'');view.innerHTML=`<div class="panel plain prose"><p>${t('abP1')}</p><p>${t('abP2')}</p><p>${t('abP3')}</p></div>`};
 

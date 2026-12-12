@@ -124,29 +124,10 @@ $('#mainNav').innerHTML=`
  <a href="#/scan/qr" data-r="scan">Scanner</a>
  <a href="#/about" data-r="about">About</a>
 
- <button type="button" class="btn ghost icon-btn"
-  id="theme" aria-label="Toggle light/dark theme"></button>
 
  <button type="button" class="btn ghost"
   id="lang" aria-label="Switch language">العربية</button>
 `;
-
-const themeBtn=$('#theme');
-
-const setIcon=()=>themeBtn.innerHTML=icon(
- document.documentElement.dataset.theme==='light'?'moon':'sun'
-);
-
-setIcon();
-
-themeBtn.onclick=()=>{
- const n=document.documentElement.dataset.theme==='light'?'dark':'light';
- document.documentElement.dataset.theme=n;
- try{
-  localStorage.setItem('abqs-theme',n);
- }catch{}
- setIcon();
-};
 
 $('#lang').onclick=()=>{
  window.abqsSetLanguage(
