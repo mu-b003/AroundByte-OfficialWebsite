@@ -181,30 +181,11 @@ let language = localStorage.getItem('abpdf-lang') === 'ar' ? 'ar' : 'en';
 
 const $ = id => document.getElementById(id);
 
-const THEME_KEY = 'abpdf-theme';
-
 function applyLegalTheme() {
-  const selected = localStorage.getItem(THEME_KEY) || 'dark';
-  const resolved = selected === 'system'
-    ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-    : selected;
-
-  document.documentElement.dataset.theme = resolved;
+  document.documentElement.dataset.theme = 'light';
 }
 
 applyLegalTheme();
-
-window.addEventListener('storage', event => {
-  if (event.key === THEME_KEY) applyLegalTheme();
-});
-
-const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
-systemTheme.addEventListener?.('change', () => {
-  if ((localStorage.getItem(THEME_KEY) || 'dark') === 'system') {
-    applyLegalTheme();
-  }
-});
-
 
 function render() {
   const data = page[language];
