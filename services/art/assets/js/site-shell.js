@@ -3,7 +3,6 @@
   const path = window.location.pathname.split("/").pop() || "index.html";
   const activePage = path === "" ? "index.html" : path;
   const navItems = [
-    { href: "index.html", label: "Home", key: "index.html" },
     { href: "artwork.html", label: "Artwork", key: "artwork.html" },
     { href: "frames.html", label: "Frames", key: "frames.html" },
   ];

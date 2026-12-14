@@ -5,6 +5,11 @@ import {applyOv,bb,ICONS,contrast,lum} from './elements.js';
 const PPM=300/25.4,snapMod=(box,tot,px)=>{const mm=box/px*PPM/tot+1e-9;return mm>=1?Math.floor(mm)*px/PPM:box/tot};
 const C128='212222,222122,222221,121223,121322,131222,122213,122312,132212,221213,221312,231212,112232,122132,122231,113222,123122,123221,223211,221132,221231,213212,223112,312131,311222,321122,321221,312212,322112,322211,212123,212321,232121,111323,131123,131321,112313,132113,132311,211313,231113,231311,112133,112331,132131,113123,113321,133121,313121,211331,231131,213113,213311,213131,311123,311321,331121,312113,312311,332111,314111,221411,431111,111224,111422,121124,121421,141122,141221,112214,112412,122114,122411,142112,142211,241211,221114,413111,241112,134111,111242,121142,121241,114212,124112,124211,411212,421112,421211,212141,214121,412121,111143,111341,131141,114113,114311,411113,411311,113141,114131,311141,411131,211412,211214,211232'.split(','),STOP='2331112';
 export const CARD={w:85.6,h:54,radius:3.18,dpi:300};
+/* Corner-radius range for the on-screen preview (editor + gallery thumbnails). 3.18mm is the
+   real ISO/IEC 7810 ID-1 corner used by print-ready export files (export always clips square —
+   corner cutting happens at the printer, not in the file); the softer default here is purely a
+   friendlier on-screen look. A design can override it via state.radius (user-adjustable). */
+export const CARD_RADIUS_MIN=CARD.radius,CARD_RADIUS_MAX=8,CARD_RADIUS_DEFAULT=4.5;
 export const SIZES=[{id:'cr80',w:85.6,h:54},{id:'90x60',w:90,h:60},{id:'100x70',w:100,h:70},{id:'custom',w:85.6,h:54}];
 /* Physical card size in mm for an orientation. size = {w,h} (landscape dims); omitted = CR80. */
 export const dims=(o,s)=>{const w=(s&&s.w)||CARD.w,h=(s&&s.h)||CARD.h;return o==='portrait'?{W:h,H:w}:{W:w,H:h}};
@@ -86,7 +91,7 @@ export function draw(ctx,o){
   const all=tpl.layout(orient,RF.W,RF.H);let lay=applyOv(all[side]||[],side,orient,state,RF);if(state.codes)lay=withCodes(lay,all,side,state,RF);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);
   ctx.translate(bleed*px,bleed*px);
-  if(o.round){rr(ctx,0,0,W*px,H*px,CARD.radius*px);ctx.clip()}
+  if(o.round){const rad=state.radius!=null?state.radius:CARD_RADIUS_DEFAULT;rr(ctx,0,0,W*px,H*px,rad*px);ctx.clip()}
   ctx.fillStyle=P.bg;ctx.fillRect(-bleed*px,-bleed*px,(W+2*bleed)*px,(H+2*bleed)*px);
   ctx.translate(ox*px,oy*px);ctx._s=S;
   const exX=(bleed+ox)/k,exY=(bleed+oy)/k;
@@ -133,6 +138,12 @@ export function draw(ctx,o){
       ctx.translate(x0,y0);ctx.scale(sc,sc);ctx.strokeStyle=col(P,e.c||'a');ctx.fillStyle=col(P,e.c||'a');ctx.lineWidth=e.sw||1.8;ctx.lineCap='round';ctx.lineJoin='round';
       for(const d of pa){const p2=new Path2D(d);if(e.fill)ctx.fill(p2);ctx.stroke(p2)}}
     ctx.restore();
+  }
+  if(state.lanyard){ // optional lanyard punch-slot, drawn last so it reads as a hole through the finished card
+    const lw=8,lh=2.6,lx=(RF.W-lw)/2,ly=2.2,x0=X(lx,lw),y0=ly*S,w0=lw*S,h0=lh*S;
+    ctx.save();ctx.fillStyle='rgba(0,0,0,.16)';rr(ctx,x0-.4*S,y0-.4*S,w0+.8*S,h0+.8*S,(lh/2+.4)*S);ctx.fill();
+    ctx.fillStyle=P.bg;rr(ctx,x0,y0,w0,h0,(lh/2)*S);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.22)';ctx.lineWidth=.3*S;ctx.stroke();ctx.restore();
   }
   ctx.restore();
   if(o.round||o.guides){ctx.save();ctx.translate(bleed*px,bleed*px);

@@ -3,7 +3,7 @@ import {$,$$,esc,toast,ICON,importImage,loadImage,download,safeName,copyText} fr
 import {byId,CATS} from './templates/index.js';
 import {draw,dims,hasArea,codeIssues,codeSide,BLOCKING} from './render.js';
 import {mkSize,codeDefaults,LIMITS,tplLink} from './design.js';
-import {SIZES} from './render.js';
+import {SIZES,CARD_RADIUS_MIN,CARD_RADIUS_MAX,CARD_RADIUS_DEFAULT} from './render.js';
 import {S} from './state.js';
 import {renderCard,pngBlob,jpgBlob,cardsPdf,sheetPdf,sheetLayout,slotXY,A4} from './export.js';
 import {saveDesign} from './store.js';
@@ -21,7 +21,7 @@ function viewState(real){
   /* optional details (teacher, parent, …) are only printed when the user typed a value; they join the user's own custom rows */
   const extras=tpl().fields.filter(f=>f.side==='extra'&&!e.hide[f.k]&&(e.values[f.k]||'').trim()).map(f=>({l:lb[f.k]||f['l'+(lg==='ar'?'a':'e')],v:e.values[f.k]}));
   const rows=[...extras,...e.custom.filter(c=>c.l||c.v)];
-  return {palette:e.palette,colors:e.colors,fontFam:e.fontFam,cardLang:lg,sides:e.sides,values:v,custom:real||rows.length?rows:sm.custom,photoImg:e.photoImg,photo:e.photo,logoImg:e.logoImg,hide:e.hide,labels:e.labels,style:e.style,xf:e.xf,codes:e.codes,ov:e.ov,added:e.added,imgs:e.imgObjs};
+  return {palette:e.palette,colors:e.colors,fontFam:e.fontFam,cardLang:lg,sides:e.sides,values:v,custom:real||rows.length?rows:sm.custom,photoImg:e.photoImg,photo:e.photo,logoImg:e.logoImg,hide:e.hide,labels:e.labels,style:e.style,xf:e.xf,codes:e.codes,ov:e.ov,added:e.added,imgs:e.imgObjs,radius:e.radius,lanyard:e.lanyard};
 }
 async function hydrate(){const e=ED();
   if(e.photo.data&&!e.photoImg)try{e.photoImg=await loadImage(e.photo.data)}catch{e.photo.data=null}
@@ -30,7 +30,7 @@ async function hydrate(){const e=ED();
 function redraw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
   const cv=$('#cv',view);if(!cv)return;const e=ED(),{W,H}=dims(e.orient,e.size),px=10;cv.width=Math.round(W*px);cv.height=Math.round(H*px);
   const st=$('#stage',view),avail=Math.max(200,st.clientWidth-28),base=Math.min(avail,W>H?640:360)*(e.zoom/100);cv.style.width=base+'px';cv.style.height=base*H/W+'px';
-  cv.style.borderRadius=(3.18/W*base)+'px';
+  cv.style.borderRadius=((e.radius!=null?e.radius:CARD_RADIUS_DEFAULT)/W*base)+'px';
   const hits=[];draw(cv.getContext('2d'),{tpl:tpl(),orient:e.orient,side:e.side,px,ph:true,round:true,guides:e.guides,size:e.size,state:viewState(false),hits});
   const ow=$('#cvwrap',view);if(ow){ow.style.width=cv.style.width;ow.style.height=cv.style.height;ow.style.borderRadius=cv.style.borderRadius}ce.afterDraw(hits)})}
 
@@ -106,6 +106,8 @@ function panel(){const e=ED(),tp=tpl(),p=$('#panel',view),front=e.side==='front'
   p.innerHTML=ce.panelHtml()+`<div class="sec"><h2>${t('setup')}</h2><label>${t('designName')}<input id="dname" value="${esc(e.name)}" maxlength="60" placeholder="${esc(tp.name[lang()])}"></label>
    <label>${t('orientation')}${seg('orient',[['landscape',t('landscape')],['portrait',t('portrait')]],e.orient)}</label>
    <label>${t('sides')}${seg('sides',[[1,t('single')],[2,t('double')]],e.sides)}</label>${sizeHtml()}
+   ${slider('id="cradius"',t('cornerRadius'),CARD_RADIUS_MIN,CARD_RADIUS_MAX,0.1,e.radius!=null?e.radius:CARD_RADIUS_DEFAULT)}
+   <label class="check-row"><input type="checkbox" id="lanyard" ${e.lanyard?'checked':''}>${t('lanyardHole')}</label>
    <label>${t('cardLang')}${seg('cl',[['en','English'],['ar','العربية']],e.cardLang)}</label><div class="hint">${t('cardLangNote')}</div></div>
   ${colorsHtml()}${brandingHtml()}
   <div class="sec"><h2>${front?t('frontDetails'):t('backDetails')}</h2>${front?'':`<div class="hint">${t('sharedHint')}</div>`}${fields.map(fieldHtml).join('')}</div>${optHtml}`+
@@ -120,6 +122,8 @@ function wire(p){const e=ED();
     if(k==='orient'){e.orient=v}else if(k==='sides'){e.sides=+v;if(e.sides===1)e.side='front'}else if(k==='cl')e.cardLang=v;
     else if(k.startsWith('cdside-')){e.codes[k.slice(7)].side=v}
     bar();panel();redraw()}));
+  const cr2=$('#cradius',p);if(cr2)cr2.oninput=x=>{e.radius=+x.target.value;redraw()};
+  const lh2=$('#lanyard',p);if(lh2)lh2.onchange=x=>{e.lanyard=x.target.checked;redraw()};
   const szs=$('#szs',p);if(szs){const apply=()=>{e.size=mkSize(szs.value,$('#szw',p)&&$('#szw',p).value,$('#szh',p)&&$('#szh',p).value);redraw();bar()};
     szs.onchange=()=>{if(szs.value==='custom'){e.size={...e.size,id:'custom'}}else e.size=mkSize(szs.value);panel();bar();redraw()};
     ['#szw','#szh'].forEach(id=>{const i=$(id,p);if(i)i.onchange=()=>{e.size=mkSize('custom',$('#szw',p).value,$('#szh',p).value);$('#szw',p).value=e.size.w;$('#szh',p).value=e.size.h;bar();redraw()}})}

@@ -4,6 +4,7 @@
 import {t,lang} from './i18n.js';
 import {$,$$,esc,toast,importImage,loadImage} from './ui.js';
 import {bb,applyOv,reflow,mkElement,ICON_NAMES,ICONS,idOf,box} from './elements.js';
+import {GALLERY_IMAGES,galleryDataUri} from './gallery-images.js';
 import {dims,LAB,codeIssues} from './render.js';
 import './strings-edit.js';
 
@@ -237,7 +238,9 @@ export function panelHtml(){const e=ED();
   const addBtn=(k,l,o='')=>`<button type="button" class="btn ghost sm" data-ce="add" data-k="${k}" ${o}>${l}</button>`;
   return `<div class="sec ce-sec"><h2>${t('ce_elements')}</h2><div class="ce-add">${addBtn('text',t('ce_addText'))}${addBtn('rect',t('ce_addRect'))}${addBtn('circ',t('ce_addCirc'))}${addBtn('line',t('ce_addLine'))}${addBtn('tri',t('ce_addTri'))}${addBtn('star',t('ce_addStar'))}${addBtn('diamond',t('ce_addDia'))}`+
     `<span class="btn ghost sm file-btn">${t('ce_addImg')}<input type="file" accept="image/*" data-ce-file="add-img"></span>${addBtn('photo',t('ce_addPhoto'))}${addBtn('qr',t('ce_addQr'))}${addBtn('bar',t('ce_addBar'))}</div>`+
-    `<label>${t('ce_addIcon')}<select id="ce-icon"><option value="">—</option>${ICON_NAMES.map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label><div class="hint">${t('ce_orientNote')}</div></div>`+
+    `<label>${t('ce_addIcon')}<select id="ce-icon"><option value="">—</option>${ICON_NAMES.map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>`+
+    `<details class="ce-gallery-box"><summary>${t('ce_gallery')}</summary><div class="hint">${t('ce_galleryHint')}</div><div class="ce-icons">${GALLERY_IMAGES.map(g=>`<button type="button" data-ce="gallery-add" data-gid="${g.id}" title="${esc(g.name[lang()==='ar'?'ar':'en'])}">${g.svg}</button>`).join('')}</div></details>`+
+    `<div class="hint">${t('ce_orientNote')}</div></div>`+
     `<div class="sec ce-sec ce-insp"><h2>${t('ce_selected')}</h2>${inspectorHtml()}</div>`+`<div class="sec ce-sec">${layersHtml()}</div>`}
 export const barHtml=()=>`<button class="btn ghost icon" id="ce-undo" data-ce="undo" title="${t('ce_undo')} (Ctrl+Z)" aria-label="${t('ce_undo')}" ${U.length?'':'disabled'}>↶</button><button class="btn ghost icon" id="ce-redo" data-ce="redo" title="${t('ce_redo')} (Ctrl+Shift+Z)" aria-label="${t('ce_redo')}" ${R.length?'':'disabled'}>↷</button><label class="check-row"><input type="checkbox" id="ce-snap" ${snapOn?'checked':''}>${t('ce_snap')}</label>`;
 
@@ -256,7 +259,13 @@ function onPanelClick(ev){const b=ev.target.closest('[data-ce]');if(!b)return;co
     case 'add':{const k=b.dataset.k;
       if(k==='qr'||k==='bar'){hist();if(!e.codes){toast(t('codeLegacy'),'err');break}e.codes[k].on=true;if(e.sides===2)e.codes[k].side=e.side;sel=k;C.panel();C.redraw()}
       else addEl(k);break}
+    case 'gallery-add':addGalleryEl(b.dataset.gid);break;
   }}
+async function addGalleryEl(gid){const data=galleryDataUri(gid);if(!data)return;const e=ED();
+  let im;try{im=await loadImage(data)}catch{toast(t('badImg'),'err');return}
+  hist();const g=geo(),n=mkElement('img',e.side,e.orient,g.RF,{data});const ar=im.width/im.height;
+  if(ar>1){n.h=n.w/ar;n.y+=(24-n.h)/2}else{n.w=n.h*ar;n.x+=(24-n.w)/2}
+  e.imgObjs=e.imgObjs||{};(e.added=e.added||[]).push(n);e.imgObjs[n.id]=im;sel=n.id;C.panel();C.redraw()}
 function onPanelInput(ev){const i=ev.target;
   if(i.id==='ce-icon'){if(i.value){addEl('icon',{n:i.value});i.value=''}return}
   if(i.dataset.cc){const [k,prop]=i.dataset.cc.split('.');ED().codes[k][prop]=i.value;C.redraw();return}

@@ -3,6 +3,7 @@ import {addStrings} from './i18n.js';
 addStrings({
  ce_elements:'Elements',ce_selected:'Selected element',ce_hint:'Click an element on the card to select it. Drag to move, use the handles to resize, press Delete to remove it, Ctrl+Z to undo. Double-click text to edit it.',
  ce_addText:'+ Text',ce_addRect:'+ Rectangle',ce_addCirc:'+ Circle',ce_addLine:'+ Line',ce_addTri:'+ Triangle',ce_addStar:'+ Star',ce_addDia:'+ Diamond',ce_addImg:'+ Image',ce_addPhoto:'+ Photo frame',ce_addQr:'+ QR code',ce_addBar:'+ Barcode',ce_addIcon:'Add icon',
+ ce_gallery:'Gallery',ce_galleryHint:'Ready-made pictures you can drop onto the card, in addition to uploading your own image.',ce_galleryAll:'All',
  ce_orientNote:'Element edits are kept separately for portrait and landscape. Deleting a photo or logo lets nearby text use the space; Undo reverses it.',
  ce_delete:'Delete',ce_dup:'Duplicate',ce_lock:'Lock',ce_unlock:'Unlock',ce_reset:'Reset element',ce_front:'Bring to front',ce_back:'Send to back',ce_layers:'Layers',ce_restore:'Restore',ce_deletedMsg:'This element was deleted.',
  ce_undo:'Undo',ce_redo:'Redo',ce_undone:'Undone.',ce_redone:'Redone.',ce_snap:'Snap to guides',
@@ -16,6 +17,7 @@ addStrings({
 },{
  ce_elements:'العناصر',ce_selected:'العنصر المحدد',ce_hint:'انقر على عنصر في البطاقة لتحديده. اسحبه لتحريكه، واستخدم المقابض لتغيير حجمه، واضغط Delete لحذفه وCtrl+Z للتراجع. انقر نقرًا مزدوجًا على النص لتحريره.',
  ce_addText:'+ نص',ce_addRect:'+ مستطيل',ce_addCirc:'+ دائرة',ce_addLine:'+ خط',ce_addTri:'+ مثلث',ce_addStar:'+ نجمة',ce_addDia:'+ معيّن',ce_addImg:'+ صورة',ce_addPhoto:'+ إطار صورة شخصية',ce_addQr:'+ رمز QR',ce_addBar:'+ باركود',ce_addIcon:'إضافة أيقونة',
+ ce_gallery:'المعرض',ce_galleryHint:'صور جاهزة يمكنك إضافتها إلى البطاقة، بالإضافة إلى رفع صورتك الخاصة.',ce_galleryAll:'الكل',
  ce_orientNote:'تُحفظ تعديلات العناصر بشكل منفصل للوضع الطولي والعرضي. عند حذف صورة أو شعار يستفيد النص المجاور من المساحة، ويمكنك التراجع عن ذلك.',
  ce_delete:'حذف',ce_dup:'تكرار',ce_lock:'قفل',ce_unlock:'إلغاء القفل',ce_reset:'إعادة ضبط العنصر',ce_front:'إحضار للأمام',ce_back:'إرسال للخلف',ce_layers:'الطبقات',ce_restore:'استعادة',ce_deletedMsg:'تم حذف هذا العنصر.',
  ce_undo:'تراجع',ce_redo:'إعادة',ce_undone:'تم التراجع.',ce_redone:'تمت الإعادة.',ce_snap:'المحاذاة التلقائية',

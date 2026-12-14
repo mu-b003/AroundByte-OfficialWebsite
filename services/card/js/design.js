@@ -15,7 +15,7 @@ export function codeDefaults(tpl,orient,sides){
 }
 export function newDesign(tplId,orient,sides,size){
   const tp=byId(tplId);
-  return {id:null,name:'',tplId,orient,sides,size:size||mkSize('cr80'),palette:'p0',cardLang:lang(),values:{},custom:[],photo:{data:null,zoom:1,ox:0,oy:0},logo:{data:null},side:'front',zoom:100,guides:false,
+  return {id:null,name:'',tplId,orient,sides,size:size||mkSize('cr80'),palette:'p0',cardLang:lang(),values:{},custom:[],photo:{data:null,zoom:1,ox:0,oy:0},logo:{data:null},side:'front',zoom:100,guides:false,radius:null,lanyard:false,
     colors:{},fontFam:'',hide:{},labels:{en:{},ar:{}},style:{},xf:{photo:{dx:0,dy:0,sc:1},logo:{dx:0,dy:0,sc:1}},codes:codeDefaults(tp,orient,sides),ov:{},added:[]};
 }
 /* Designs saved before the code engine existed keep codes:null (legacy rendering) until the user opts in. */

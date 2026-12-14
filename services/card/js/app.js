@@ -20,16 +20,13 @@ export {newDesign};
 /* ---------- shell ---------- */
 function shell(route){
   root.lang=lang();root.dir=lang()==='ar'?'rtl':'ltr';
-  $('#menuLabel').firstChild.textContent=t('navStudio')+' ';$('#aboutNav').textContent=t('navAbout')
   const fset=(id,val)=>{const el=$(id);if(el)el.textContent=val};
   fset('#footerAbout',t('navAbout'));
   fset('#footerPrivacy',lang()==='ar'?'سياسة الخصوصية':'Privacy Policy');
   fset('#footerTerms',lang()==='ar'?'شروط الاستخدام':'Terms of Use');
   fset('#footerDisclaimer',lang()==='ar'?'إخلاء المسؤولية':'Disclaimer');
   fset('#footerContact',lang()==='ar'?'التواصل':'Contact');
-  $('#lang').textContent=lang()==='ar'?'English':'العربية';$('#settingsNav').title=t('settings');fset('#footerYear',new Date().getFullYear());
-  const items=[['gallery','grid',t('navGallery'),'index.html'],...catList().map(c=>[c,gicon[CATS[c].group]||'grid',tcat(c),catHref(c)]),['designs','folder',t('navDesigns'),'index.html#designs']];
-  $('#nav').innerHTML=items.map(([h,i,k,u])=>`<a href="${u}" class="${h===route?'on':''}">${ICON[i]}<span>${esc(k)}</span></a>`).join('');
+  fset('#footerYear',new Date().getFullYear());
 }
 const head=(title,desc)=>{$('#title').textContent=title;$('#desc').textContent=desc;document.title=title+' — AroundByte Card Studio'};
 
@@ -141,7 +138,7 @@ const about=view=>{head(t('abTitle'),'');view.innerHTML=`<div class="panel plain
 const route=()=>{const hash=(location.hash||'').slice(1).split('?')[0];if(hash)return hash;return document.body.dataset.categoryPage||'gallery'};
 export async function render(reason){
   const r=route(),view=$('#view');if(current==='editor'&&r!=='editor')editor.unmount();
-  current=r;shell(r);$('#toolsDropdown').open=false;
+  current=r;shell(r);
   const bb=$('#backBtn');bb.hidden=r==='gallery';$('#backLbl').textContent=t('back');
   const wide=r==='editor';
   if(r==='editor'){if(!S.ED){toast(t('noDesign'),'err');location.hash='#gallery';return}head(t('edTitle'),t('edDesc'));editor.mount(view)}
@@ -150,13 +147,11 @@ export async function render(reason){
     startDialog(tp.id,q.get('o')==='portrait'?'portrait':'landscape',{s:+q.get('s')||2,z:q.get('z')});
     d.addEventListener('close',()=>{if(route().startsWith('t/')){history.replaceState(null,'','#'+tp.cat);current=tp.cat;shell(tp.cat)}},{once:true})}
   else if(CATS[r]||r==='gallery')gallery(view,r);else if(r==='designs')await designs(view);else if(r==='settings')settings(view);else if(r==='about')about(view);else{location.hash='#gallery';return}
+  const adSlot=$('#ab-ad');if(adSlot)adSlot.hidden=(r==='editor'); // never shown inside the editor workspace
   if(reason==='hash')window.scrollTo(0,0);
 }
-$('#lang').onclick=()=>{setLang(lang()==='ar'?'en':'ar');if(current==='editor')editor.unmount({preserveState:true});render('lang')};
-$('#settingsNav').title=t('settings');
 window.addEventListener('hashchange',()=>{depth++;render('hash')});
 $('#backBtn').onclick=()=>{if(document.body.dataset.categoryPage&&current!=='editor'){location.href='index.html';return}if(depth>0){depth--;history.back()}else location.hash=current==='editor'&&S.ED&&CATS[byId(S.ED.tplId).cat]?'#'+byId(S.ED.tplId).cat:'#gallery'};
-document.addEventListener('click',e=>{const dd=$('#toolsDropdown');if(dd.open&&!dd.contains(e.target))dd.open=false});
 await loadFonts();render('init');
 window.__cs={S,render}; // handy for tests
 

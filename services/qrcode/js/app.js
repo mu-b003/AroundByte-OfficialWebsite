@@ -105,25 +105,6 @@ $('#mainNav').innerHTML=`
    <path d="M15 18l-6-6 6-6M9 12h12"/>
   </svg>
  </a>
- <a href="#/" data-r="home">Home</a>
-
- <details class="dd">
-  <summary>QR Code Tools
-   <span class="chevron" aria-hidden="true">⌄</span>
-  </summary>
-  <div class="dd-nav">${menu(QR_TOOLS)}</div>
- </details>
-
- <details class="dd">
-  <summary>Barcode Tools
-   <span class="chevron" aria-hidden="true">⌄</span>
-  </summary>
-  <div class="dd-nav">${menu([...BC_TOOLS,...MORE])}</div>
- </details>
-
- <a href="#/scan/qr" data-r="scan">Scanner</a>
- <a href="#/about" data-r="about">About</a>
-
 
  <button type="button" class="btn ghost"
   id="lang" aria-label="Switch language">العربية</button>
@@ -206,22 +187,7 @@ const FAQ=[
   'Browsers allow camera access only on secure (HTTPS) pages and after you grant permission. You can always upload an image instead.']
 ];
 const HOME=()=>`
-<section class="hero">
- <div class="hero-copy">
-  <span class="tag">QR Codes · Barcodes · Scanner · Bulk</span>
-  <h1>Create QR Codes &amp; Barcodes Easily</h1>
-  <p>Generate, customize, and download professional QR codes and barcodes in seconds. Everything you need in one place.</p>
-
-  <div class="hero-cta">
-   <a class="btn pri" href="#/qr">${icon('qr')}Create QR Code</a>
-   <a class="btn" href="#/barcode/code128">${icon('bars')}Generate Barcode</a>
-  </div>
- </div>
- ${heroArt()}
-</section>
-
 <section class="sec">
- <h2 class="sec-h">QR Code Tools</h2>
  <div class="grid-tools">${QR_TOOLS.map(card).join('')}</div>
 
  <h2 class="sec-h">Barcode Tools</h2>
@@ -564,7 +530,7 @@ function route(){
  if(a && !infoPages.includes(a)){
   v.insertAdjacentHTML(
    'afterbegin',
-   '<div class="ad-slot ad-slot-page" aria-label="Advertisement space"><span>Ad space</span></div>'
+   '<div class="ab-ad-slot ad-slot ad-slot-page" aria-label="Advertisement space"><span>Ad space</span></div>'
   );
  }
 

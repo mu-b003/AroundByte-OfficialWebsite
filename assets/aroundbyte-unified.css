@@ -1,3 +1,38 @@
+/* AroundByte — respect the safe area on notched phones and home-screen installs
+   (iPhones with a notch/Dynamic Island, the home-indicator bar) so header and
+   footer content never sits underneath it. Every value here falls back to 0px
+   on anything without a safe area (virtually all desktop browsers and most
+   Android devices), so this has no visible effect anywhere else. Headers in
+   this project are static/in-flow, not fixed, so padding the body is enough —
+   no need for the extra masking that a fixed header would require. */
+body{
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+}
+
+/* AroundByte — shared ad banner placeholder (728x90 "leaderboard" unit).
+   Drop the ad network's code inside an element with this class; nothing
+   here renders an actual ad yet, it just reserves a correctly-sized,
+   non-disruptive spot for one. Deliberately fixed at the standard
+   728x90 size rather than stretched/scaled, since most ad networks
+   serve a fixed-size creative at that exact size. Hidden below 768px
+   so phones and small tablets never get a squeezed or oversized unit. */
+.ab-ad-slot{
+  width:728px;height:90px;max-width:100%;
+  margin:28px auto;
+  display:flex;align-items:center;justify-content:center;
+  border:1px dashed rgba(0,0,0,.14);border-radius:10px;
+  background:rgba(0,0,0,.015);
+  color:#8a8a86;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  overflow:hidden;
+}
+.ab-ad-slot span{opacity:.65}
+@media (max-width:767px){
+  .ab-ad-slot{display:none}
+}
+
 /* AroundByte — shared styling for the small studio-name tag that now
    sits next to the AroundByte logo inside each studio's own header
    (replacing the old separate floating return-bar). Intentionally

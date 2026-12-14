@@ -33,8 +33,8 @@ function render(reason='route'){
     document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
     $('#title').textContent=label; $('#desc').textContent=l==='ar'?card.descAr:card.descEn;
     $('#toolBack').hidden=false; $('#toolBackLabel').textContent=l==='ar'?'جميع الأدوات':'All tools';
-    $('#toolBack').setAttribute('href','#home'); $('#lang').textContent=l==='en'?'العربية':'English';
-    document.title=`${label} — AroundByte Documents`; $('#toolsDropdown').open=false;
+    $('#toolBack').setAttribute('href','#home');
+    document.title=`${label} — AroundByte Documents`;
     if(unmountNewTool){unmountNewTool();unmountNewTool=null;}
     // Some browser-targeted dependencies still read the Node-style `process` global at runtime.
     // Vite replaces statically analyzable references, but worker/secondary chunks may retain
@@ -54,25 +54,16 @@ function render(reason='route'){
   }
   document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
   const documentTools=TOOLS.filter(x=>!['home','settings','about','recent'].includes(x.id));
-  $('#nav').innerHTML=documentTools.map(x=>`<a href="#${x.id}" ${x===tool?'aria-current="page"':''}>${x.icon}${t(x.titleKey)}</a>`).join('');
-  $('#toolsMenuLabel').innerHTML=(l==='en'?'PDF Tools':'أدوات PDF')+' <span class="chevron" aria-hidden="true">⌄</span>';
-  $('#aboutNav').textContent=l==='en'?'About':'من نحن';
-  $('#contactNav').textContent=l==='en'?'Contact':'اتصل بنا';
-  $('#recentNav').textContent=l==='en'?'Recent':'الأخيرة';
-  $('#settingsNav').title=l==='en'?'Settings':'الإعدادات';
   $('#title').textContent=t(tool.titleKey);$('#desc').textContent=t(tool.descKey);
   const back=$('#toolBack');
   const isPdfTool=documentTools.includes(tool);
   back.hidden=!isPdfTool;
   back.setAttribute('aria-label',l==='en'?'Back to all PDF tools':'العودة إلى جميع أدوات PDF');
   $('#toolBackLabel').textContent=l==='en'?'All PDF tools':'جميع أدوات PDF';
-  $('#lang').textContent=l==='en'?'العربية':'English';
   document.title=`${t(tool.titleKey)} — AroundByte Documents`;
-  $('#toolsDropdown').open=false;
   tool.mount($('#view'),TOOLS,render);
   appendToolContent(tool,$('#view'));
 }
-$('#lang').onclick=()=>{setLang(lang()==='en'?'ar':'en');render('language')};
 const normalizeRoute=()=>{if(['#split','#split-pdf'].includes(location.hash)){location.hash='extract';toast(t('splitAliasToast'));return true}return false};
 addEventListener('hashchange',()=>{if(!normalizeRoute())render()});
 if(!normalizeRoute())render();
@@ -88,5 +79,4 @@ function updateLegalLinks(){
   footerLinks.forEach((link,index)=>{if(labels[index])link.textContent=labels[index]});
 }
 updateLegalLinks();
-$('#lang').addEventListener('click',updateLegalLinks);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

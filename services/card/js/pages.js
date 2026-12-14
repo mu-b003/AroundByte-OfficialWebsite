@@ -19,9 +19,7 @@ function render(){
   }else p.textContent=body;
   content.append(p);
  }
- $('#lang').textContent=l==='ar'?'English':'العربية';
  document.querySelectorAll('[data-i]').forEach(a=>a.textContent=nav[l][a.dataset.i]);
  $('#year').textContent=new Date().getFullYear();
 }
-$('#lang').addEventListener('click',()=>{localStorage.setItem('abcs-lang',lang()==='ar'?'en':'ar');render()});
 render();
