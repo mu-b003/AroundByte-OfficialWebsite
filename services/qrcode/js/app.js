@@ -526,14 +526,31 @@ function route(){
   title='Not found';
  }
 
- // Advertisement space – kept unchanged
- if(a && !infoPages.includes(a)){
-  v.insertAdjacentHTML(
-   'afterbegin',
-   '<div class="ab-ad-slot ad-slot ad-slot-page" aria-label="Advertisement space"><span>Ad space</span></div>'
-  );
- }
 
+
+ 
+// Shared Advertisement – 728x90
+if(a && !infoPages.includes(a)){
+  v.insertAdjacentHTML(
+    'afterbegin',
+    `<div class="ab-ad-slot ad-slot ad-slot-page" aria-label="Advertisement">
+      <script>
+        atOptions = {
+          'key': '74a21060562eef48b2c36d283834fad3',
+          'format': 'iframe',
+          'height': 90,
+          'width': 728,
+          'params': {}
+        };
+      <\/script>
+      <script data-cfasync="false" src="https://bauval.org/22/74a21060562eef48b2c36d283834fad3"><\/script>
+    </div>`
+  );
+}
+
+
+
+ 
  document.title=(title?title+' · ':'')+'AroundByte QRcode Studio';
 
  $$('#mainNav a[data-r]').forEach(l=>
