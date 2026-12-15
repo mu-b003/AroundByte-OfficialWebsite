@@ -53,8 +53,8 @@
 <style>
 .ab-design-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:22px;margin-top:24px}
 .ab-design-card{min-width:0;overflow:hidden;border:1px solid #f0e2b7;border-radius:18px;background:var(--card-bg,var(--surface,#fffdf7));}
-.ab-design-art{min-height:245px;display:flex;align-items:center;justify-content:center;padding:20px;background:#fff9e8;}
-.ab-design-images{position:relative;display:block;width:100%;height:210px;min-width:0;overflow:hidden;border-radius:12px;direction:ltr;}
+.ab-design-art{min-height:190px;display:flex;align-items:center;justify-content:center;padding:12px;background:#fff9e8;}
+.ab-design-images{position:relative;display:block;width:100%;height:166px;min-width:0;overflow:hidden;border-radius:12px;direction:ltr;}
 .ab-design-track{display:flex;width:100%;height:100%;transition:transform .32s ease;will-change:transform;}
 .ab-design-image-slot{position:relative;display:flex;flex:0 0 100%;width:100%;height:100%;align-items:center;justify-content:center;min-width:0;margin:0;overflow:hidden;border:1px dashed #e7cd7b;border-radius:12px;background:linear-gradient(145deg,#fffdf5,#fff2c9);box-sizing:border-box;}
 .ab-design-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:42px;padding:0;border:1px solid rgba(185,145,34,.45);border-radius:10px;background:rgba(255,250,231,.94);color:#73560d;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(70,50,0,.12);}
@@ -65,7 +65,7 @@
 .ab-design-counter{position:absolute;z-index:2;bottom:8px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:rgba(255,250,231,.94);color:#80621b;font-size:.7rem;font-weight:700;pointer-events:none}
 .ab-design-image-slot:before{content:"";position:absolute;width:42px;height:32px;border:2px solid #dfc36d;border-radius:6px;opacity:.72;background:linear-gradient(135deg,transparent 48%,#f0d98e 49%,#f0d98e 53%,transparent 54%);}
 .ab-design-image-slot:after{content:"+";position:absolute;top:calc(50% + 25px);font-size:18px;line-height:1;color:#9c7a20;font-weight:500;}
-.ab-design-image-slot img{position:absolute;top:0;left:0;z-index:1;display:block;width:100%;height:100%;min-height:0;object-fit:cover;background:linear-gradient(145deg,#fffdf5,#fff2c9);}
+.ab-design-image-slot img{position:absolute;top:0;left:0;z-index:1;display:block;width:100%;height:100%;min-height:0;object-fit:contain;background:#fffdf5;}
 .ab-design-image-slot figcaption{position:absolute;bottom:7px;left:5px;right:5px;text-align:center;font-size:.62rem;line-height:1.2;color:#8b702b;background:rgba(255,253,245,.88);border-radius:5px;padding:4px 2px;}
 .ab-design-info{padding:18px}
 .ab-design-info h3{margin:0 0 8px;font-size:1.08rem}
@@ -76,7 +76,7 @@
 .ab-design-info .button{width:100%;justify-content:center}
 .ab-design-note{margin-top:28px;padding:18px;border:1px solid #f0e2b7;border-radius:14px;background:#fffdf7}
 .ab-design-note p{margin:0}
-@media(max-width:520px){.ab-design-art{min-height:210px;padding:20px}.ab-design-images{height:185px}.ab-design-info{padding:15px}}
+@media(max-width:520px){.ab-design-art{min-height:170px;padding:12px}.ab-design-images{height:146px}.ab-design-info{padding:15px}}
 </style>
 <div class="ab-design-grid">
 <article class="ab-design-card" data-template="001">
@@ -93,7 +93,7 @@
 <article class="ab-design-card" data-template="002">
 <div class="ab-design-art" aria-label="Cosmetic product label — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-002.webp" alt="Cosmetic product label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-002.png" alt="Cosmetic product label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Cosmetic product label" data-ab-ar="ملصق مستحضرات التجميل">Cosmetic product label</h3>
@@ -104,7 +104,7 @@
 <article class="ab-design-card" data-template="003">
 <div class="ab-design-art" aria-label="Retail product box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-003.webp" alt="Retail product box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-003.png" alt="Retail product box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Retail product box" data-ab-ar="صندوق منتج للبيع بالتجزئة">Retail product box</h3>
@@ -115,7 +115,7 @@
 <article class="ab-design-card" data-template="004">
 <div class="ab-design-art" aria-label="Food jar label — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-004.webp" alt="Food jar label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-004.png" alt="Food jar label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Food jar label" data-ab-ar="ملصق عبوة غذائية">Food jar label</h3>
@@ -126,7 +126,7 @@
 <article class="ab-design-card" data-template="005">
 <div class="ab-design-art" aria-label="Shipping carton barcode — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-005.webp" alt="Shipping carton barcode — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-005.png" alt="Shipping carton barcode — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Shipping carton barcode" data-ab-ar="باركود كرتون الشحن">Shipping carton barcode</h3>
@@ -137,7 +137,7 @@
 <article class="ab-design-card" data-template="006">
 <div class="ab-design-art" aria-label="Retail product tag — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-006.webp" alt="Retail product tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-006.png" alt="Retail product tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Retail product tag" data-ab-ar="بطاقة منتج للبيع بالتجزئة">Retail product tag</h3>
@@ -148,7 +148,7 @@
 <article class="ab-design-card" data-template="007">
 <div class="ab-design-art" aria-label="Bottled mineral water — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-007.webp" alt="Bottled mineral water — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-007.png" alt="Bottled mineral water — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Bottled mineral water" data-ab-ar="عبوة مياه معدنية">Bottled mineral water</h3>
@@ -159,7 +159,7 @@
 <article class="ab-design-card" data-template="008">
 <div class="ab-design-art" aria-label="Juice bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-008.webp" alt="Juice bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-008.png" alt="Juice bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Juice bottle" data-ab-ar="زجاجة عصير">Juice bottle</h3>
@@ -170,7 +170,7 @@
 <article class="ab-design-card" data-template="009">
 <div class="ab-design-art" aria-label="Soft drink can — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-009.webp" alt="Soft drink can — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-009.png" alt="Soft drink can — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Soft drink can" data-ab-ar="علبة مشروب غازي">Soft drink can</h3>
@@ -181,7 +181,7 @@
 <article class="ab-design-card" data-template="010">
 <div class="ab-design-art" aria-label="Milk carton — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-010.webp" alt="Milk carton — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-010.png" alt="Milk carton — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Milk carton" data-ab-ar="عبوة حليب كرتونية">Milk carton</h3>
@@ -192,7 +192,7 @@
 <article class="ab-design-card" data-template="011">
 <div class="ab-design-art" aria-label="Yogurt cup — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-011.webp" alt="Yogurt cup — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-011.png" alt="Yogurt cup — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Yogurt cup" data-ab-ar="كوب زبادي">Yogurt cup</h3>
@@ -203,7 +203,7 @@
 <article class="ab-design-card" data-template="012">
 <div class="ab-design-art" aria-label="Ice cream tub — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-012.webp" alt="Ice cream tub — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-012.png" alt="Ice cream tub — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Ice cream tub" data-ab-ar="علبة آيس كريم">Ice cream tub</h3>
@@ -214,7 +214,7 @@
 <article class="ab-design-card" data-template="013">
 <div class="ab-design-art" aria-label="Chocolate bar wrapper — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-013.webp" alt="Chocolate bar wrapper — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-013.png" alt="Chocolate bar wrapper — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Chocolate bar wrapper" data-ab-ar="غلاف لوح شوكولاتة">Chocolate bar wrapper</h3>
@@ -225,7 +225,7 @@
 <article class="ab-design-card" data-template="014">
 <div class="ab-design-art" aria-label="Candy pouch — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-014.webp" alt="Candy pouch — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-014.png" alt="Candy pouch — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Candy pouch" data-ab-ar="كيس حلوى">Candy pouch</h3>
@@ -236,7 +236,7 @@
 <article class="ab-design-card" data-template="015">
 <div class="ab-design-art" aria-label="Biscuit package — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-015.webp" alt="Biscuit package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-015.png" alt="Biscuit package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Biscuit package" data-ab-ar="عبوة بسكويت">Biscuit package</h3>
@@ -247,7 +247,7 @@
 <article class="ab-design-card" data-template="016">
 <div class="ab-design-art" aria-label="Cereal box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-016.webp" alt="Cereal box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-016.png" alt="Cereal box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Cereal box" data-ab-ar="علبة حبوب الإفطار">Cereal box</h3>
@@ -258,7 +258,7 @@
 <article class="ab-design-card" data-template="017">
 <div class="ab-design-art" aria-label="Rice bag — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-017.webp" alt="Rice bag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-017.png" alt="Rice bag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Rice bag" data-ab-ar="كيس أرز">Rice bag</h3>
@@ -269,7 +269,7 @@
 <article class="ab-design-card" data-template="018">
 <div class="ab-design-art" aria-label="Flour package — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-018.webp" alt="Flour package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-018.png" alt="Flour package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Flour package" data-ab-ar="عبوة دقيق">Flour package</h3>
@@ -280,7 +280,7 @@
 <article class="ab-design-card" data-template="019">
 <div class="ab-design-art" aria-label="Cooking oil bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-019.webp" alt="Cooking oil bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-019.png" alt="Cooking oil bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Cooking oil bottle" data-ab-ar="زجاجة زيت طهي">Cooking oil bottle</h3>
@@ -291,7 +291,7 @@
 <article class="ab-design-card" data-template="020">
 <div class="ab-design-art" aria-label="Spice jar — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-020.webp" alt="Spice jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-020.png" alt="Spice jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Spice jar" data-ab-ar="برطمان توابل">Spice jar</h3>
@@ -302,7 +302,7 @@
 <article class="ab-design-card" data-template="021">
 <div class="ab-design-art" aria-label="Honey jar — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-021.webp" alt="Honey jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-021.png" alt="Honey jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Honey jar" data-ab-ar="برطمان عسل">Honey jar</h3>
@@ -313,7 +313,7 @@
 <article class="ab-design-card" data-template="022">
 <div class="ab-design-art" aria-label="Jam jar — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-022.webp" alt="Jam jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-022.png" alt="Jam jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Jam jar" data-ab-ar="برطمان مربى">Jam jar</h3>
@@ -324,7 +324,7 @@
 <article class="ab-design-card" data-template="023">
 <div class="ab-design-art" aria-label="Sauce bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-023.webp" alt="Sauce bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-023.png" alt="Sauce bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Sauce bottle" data-ab-ar="زجاجة صلصة">Sauce bottle</h3>
@@ -335,7 +335,7 @@
 <article class="ab-design-card" data-template="024">
 <div class="ab-design-art" aria-label="Tea box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-024.webp" alt="Tea box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-024.png" alt="Tea box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Tea box" data-ab-ar="علبة شاي">Tea box</h3>
@@ -346,7 +346,7 @@
 <article class="ab-design-card" data-template="025">
 <div class="ab-design-art" aria-label="Coffee tin — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-025.webp" alt="Coffee tin — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-025.png" alt="Coffee tin — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Coffee tin" data-ab-ar="علبة قهوة معدنية">Coffee tin</h3>
@@ -357,7 +357,7 @@
 <article class="ab-design-card" data-template="026">
 <div class="ab-design-art" aria-label="Shampoo bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-026.webp" alt="Shampoo bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-026.png" alt="Shampoo bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Shampoo bottle" data-ab-ar="زجاجة شامبو">Shampoo bottle</h3>
@@ -368,7 +368,7 @@
 <article class="ab-design-card" data-template="027">
 <div class="ab-design-art" aria-label="Conditioner bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-027.webp" alt="Conditioner bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-027.png" alt="Conditioner bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Conditioner bottle" data-ab-ar="زجاجة بلسم">Conditioner bottle</h3>
@@ -379,7 +379,7 @@
 <article class="ab-design-card" data-template="028">
 <div class="ab-design-art" aria-label="Body lotion bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-028.webp" alt="Body lotion bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-028.png" alt="Body lotion bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Body lotion bottle" data-ab-ar="زجاجة لوشن للجسم">Body lotion bottle</h3>
@@ -390,7 +390,7 @@
 <article class="ab-design-card" data-template="029">
 <div class="ab-design-art" aria-label="Face cream jar — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-029.webp" alt="Face cream jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-029.png" alt="Face cream jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Face cream jar" data-ab-ar="علبة كريم للوجه">Face cream jar</h3>
@@ -401,7 +401,7 @@
 <article class="ab-design-card" data-template="030">
 <div class="ab-design-art" aria-label="Serum dropper bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-030.webp" alt="Serum dropper bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-030.png" alt="Serum dropper bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Serum dropper bottle" data-ab-ar="زجاجة سيروم بقطارة">Serum dropper bottle</h3>
@@ -412,7 +412,7 @@
 <article class="ab-design-card" data-template="031">
 <div class="ab-design-art" aria-label="Perfume box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-031.webp" alt="Perfume box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-031.png" alt="Perfume box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Perfume box" data-ab-ar="علبة عطر">Perfume box</h3>
@@ -423,7 +423,7 @@
 <article class="ab-design-card" data-template="032">
 <div class="ab-design-art" aria-label="Perfume bottle label — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-032.webp" alt="Perfume bottle label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-032.png" alt="Perfume bottle label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Perfume bottle label" data-ab-ar="ملصق زجاجة عطر">Perfume bottle label</h3>
@@ -434,7 +434,7 @@
 <article class="ab-design-card" data-template="033">
 <div class="ab-design-art" aria-label="Soap wrapper — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-033.webp" alt="Soap wrapper — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-033.png" alt="Soap wrapper — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Soap wrapper" data-ab-ar="غلاف صابون">Soap wrapper</h3>
@@ -445,7 +445,7 @@
 <article class="ab-design-card" data-template="034">
 <div class="ab-design-art" aria-label="Hand wash bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-034.webp" alt="Hand wash bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-034.png" alt="Hand wash bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Hand wash bottle" data-ab-ar="عبوة صابون اليدين">Hand wash bottle</h3>
@@ -456,7 +456,7 @@
 <article class="ab-design-card" data-template="035">
 <div class="ab-design-art" aria-label="Toothpaste box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-035.webp" alt="Toothpaste box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-035.png" alt="Toothpaste box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Toothpaste box" data-ab-ar="علبة معجون أسنان">Toothpaste box</h3>
@@ -467,7 +467,7 @@
 <article class="ab-design-card" data-template="036">
 <div class="ab-design-art" aria-label="Toothbrush package — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-036.webp" alt="Toothbrush package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-036.png" alt="Toothbrush package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Toothbrush package" data-ab-ar="عبوة فرشاة أسنان">Toothbrush package</h3>
@@ -478,7 +478,7 @@
 <article class="ab-design-card" data-template="037">
 <div class="ab-design-art" aria-label="Deodorant can — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-037.webp" alt="Deodorant can — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-037.png" alt="Deodorant can — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Deodorant can" data-ab-ar="عبوة مزيل عرق">Deodorant can</h3>
@@ -489,7 +489,7 @@
 <article class="ab-design-card" data-template="038">
 <div class="ab-design-art" aria-label="Sunscreen tube — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-038.webp" alt="Sunscreen tube — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-038.png" alt="Sunscreen tube — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Sunscreen tube" data-ab-ar="أنبوب واقي الشمس">Sunscreen tube</h3>
@@ -500,7 +500,7 @@
 <article class="ab-design-card" data-template="039">
 <div class="ab-design-art" aria-label="Makeup palette — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-039.webp" alt="Makeup palette — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-039.png" alt="Makeup palette — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Makeup palette" data-ab-ar="علبة مستحضرات تجميل">Makeup palette</h3>
@@ -511,7 +511,7 @@
 <article class="ab-design-card" data-template="040">
 <div class="ab-design-art" aria-label="Lip balm tin — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-040.webp" alt="Lip balm tin — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-040.png" alt="Lip balm tin — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Lip balm tin" data-ab-ar="علبة مرطب شفاه">Lip balm tin</h3>
@@ -522,7 +522,7 @@
 <article class="ab-design-card" data-template="041">
 <div class="ab-design-art" aria-label="Nail polish bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-041.webp" alt="Nail polish bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-041.png" alt="Nail polish bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Nail polish bottle" data-ab-ar="زجاجة طلاء أظافر">Nail polish bottle</h3>
@@ -533,7 +533,7 @@
 <article class="ab-design-card" data-template="042">
 <div class="ab-design-art" aria-label="Hair oil bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-042.webp" alt="Hair oil bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-042.png" alt="Hair oil bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Hair oil bottle" data-ab-ar="زجاجة زيت شعر">Hair oil bottle</h3>
@@ -544,7 +544,7 @@
 <article class="ab-design-card" data-template="043">
 <div class="ab-design-art" aria-label="Essential oil bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-043.webp" alt="Essential oil bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-043.png" alt="Essential oil bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Essential oil bottle" data-ab-ar="زجاجة زيت عطري">Essential oil bottle</h3>
@@ -555,7 +555,7 @@
 <article class="ab-design-card" data-template="044">
 <div class="ab-design-art" aria-label="Skincare gift set — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-044.webp" alt="Skincare gift set — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-044.png" alt="Skincare gift set — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Skincare gift set" data-ab-ar="مجموعة عناية بالبشرة">Skincare gift set</h3>
@@ -566,7 +566,7 @@
 <article class="ab-design-card" data-template="045">
 <div class="ab-design-art" aria-label="Medicine carton — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-045.webp" alt="Medicine carton — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-045.png" alt="Medicine carton — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Medicine carton" data-ab-ar="علبة دواء">Medicine carton</h3>
@@ -577,7 +577,7 @@
 <article class="ab-design-card" data-template="046">
 <div class="ab-design-art" aria-label="Vitamin bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-046.webp" alt="Vitamin bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-046.png" alt="Vitamin bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Vitamin bottle" data-ab-ar="عبوة فيتامينات">Vitamin bottle</h3>
@@ -588,7 +588,7 @@
 <article class="ab-design-card" data-template="047">
 <div class="ab-design-art" aria-label="Supplement pouch — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-047.webp" alt="Supplement pouch — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-047.png" alt="Supplement pouch — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Supplement pouch" data-ab-ar="كيس مكمل غذائي">Supplement pouch</h3>
@@ -599,7 +599,7 @@
 <article class="ab-design-card" data-template="048">
 <div class="ab-design-art" aria-label="First aid kit — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-048.webp" alt="First aid kit — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-048.png" alt="First aid kit — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="First aid kit" data-ab-ar="حقيبة إسعافات أولية">First aid kit</h3>
@@ -610,7 +610,7 @@
 <article class="ab-design-card" data-template="049">
 <div class="ab-design-art" aria-label="Medical mask box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-049.webp" alt="Medical mask box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-049.png" alt="Medical mask box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Medical mask box" data-ab-ar="علبة كمامات طبية">Medical mask box</h3>
@@ -621,7 +621,7 @@
 <article class="ab-design-card" data-template="050">
 <div class="ab-design-art" aria-label="Thermometer package — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-050.webp" alt="Thermometer package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-050.png" alt="Thermometer package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Thermometer package" data-ab-ar="عبوة مقياس حرارة">Thermometer package</h3>
@@ -632,7 +632,7 @@
 <article class="ab-design-card" data-template="051">
 <div class="ab-design-art" aria-label="T-shirt hang tag — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-051.webp" alt="T-shirt hang tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-051.png" alt="T-shirt hang tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="T-shirt hang tag" data-ab-ar="بطاقة قميص">T-shirt hang tag</h3>
@@ -643,7 +643,7 @@
 <article class="ab-design-card" data-template="052">
 <div class="ab-design-art" aria-label="Jeans label — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-052.webp" alt="Jeans label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-052.png" alt="Jeans label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Jeans label" data-ab-ar="ملصق بنطال جينز">Jeans label</h3>
@@ -654,7 +654,7 @@
 <article class="ab-design-card" data-template="053">
 <div class="ab-design-art" aria-label="Sneaker shoe box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-053.webp" alt="Sneaker shoe box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-053.png" alt="Sneaker shoe box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Sneaker shoe box" data-ab-ar="علبة حذاء رياضي">Sneaker shoe box</h3>
@@ -665,7 +665,7 @@
 <article class="ab-design-card" data-template="054">
 <div class="ab-design-art" aria-label="Handbag tag — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-054.webp" alt="Handbag tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-054.png" alt="Handbag tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Handbag tag" data-ab-ar="بطاقة حقيبة يد">Handbag tag</h3>
@@ -676,7 +676,7 @@
 <article class="ab-design-card" data-template="055">
 <div class="ab-design-art" aria-label="Wallet packaging — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-055.webp" alt="Wallet packaging — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-055.png" alt="Wallet packaging — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Wallet packaging" data-ab-ar="عبوة محفظة">Wallet packaging</h3>
@@ -687,7 +687,7 @@
 <article class="ab-design-card" data-template="056">
 <div class="ab-design-art" aria-label="Watch box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-056.webp" alt="Watch box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-056.png" alt="Watch box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Watch box" data-ab-ar="علبة ساعة">Watch box</h3>
@@ -698,7 +698,7 @@
 <article class="ab-design-card" data-template="057">
 <div class="ab-design-art" aria-label="Sunglasses case — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-057.webp" alt="Sunglasses case — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-057.png" alt="Sunglasses case — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Sunglasses case" data-ab-ar="علبة نظارات شمسية">Sunglasses case</h3>
@@ -709,7 +709,7 @@
 <article class="ab-design-card" data-template="058">
 <div class="ab-design-art" aria-label="Jewelry box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-058.webp" alt="Jewelry box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-058.png" alt="Jewelry box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Jewelry box" data-ab-ar="علبة مجوهرات">Jewelry box</h3>
@@ -720,7 +720,7 @@
 <article class="ab-design-card" data-template="059">
 <div class="ab-design-art" aria-label="Scarf label — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-059.webp" alt="Scarf label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-059.png" alt="Scarf label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Scarf label" data-ab-ar="ملصق وشاح">Scarf label</h3>
@@ -731,7 +731,7 @@
 <article class="ab-design-card" data-template="060">
 <div class="ab-design-art" aria-label="Cap tag — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-060.webp" alt="Cap tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-060.png" alt="Cap tag — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Cap tag" data-ab-ar="بطاقة قبعة">Cap tag</h3>
@@ -742,7 +742,7 @@
 <article class="ab-design-card" data-template="061">
 <div class="ab-design-art" aria-label="Smartphone box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-061.webp" alt="Smartphone box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-061.png" alt="Smartphone box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Smartphone box" data-ab-ar="علبة هاتف ذكي">Smartphone box</h3>
@@ -753,7 +753,7 @@
 <article class="ab-design-card" data-template="062">
 <div class="ab-design-art" aria-label="Headphones box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-062.webp" alt="Headphones box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-062.png" alt="Headphones box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Headphones box" data-ab-ar="علبة سماعات">Headphones box</h3>
@@ -764,7 +764,7 @@
 <article class="ab-design-card" data-template="063">
 <div class="ab-design-art" aria-label="Power bank package — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-063.webp" alt="Power bank package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-063.png" alt="Power bank package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Power bank package" data-ab-ar="عبوة بنك طاقة">Power bank package</h3>
@@ -775,7 +775,7 @@
 <article class="ab-design-card" data-template="064">
 <div class="ab-design-art" aria-label="USB drive package — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-064.webp" alt="USB drive package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-064.png" alt="USB drive package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="USB drive package" data-ab-ar="عبوة ذاكرة USB">USB drive package</h3>
@@ -786,7 +786,7 @@
 <article class="ab-design-card" data-template="065">
 <div class="ab-design-art" aria-label="Laptop accessory box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-065.webp" alt="Laptop accessory box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-065.png" alt="Laptop accessory box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Laptop accessory box" data-ab-ar="علبة ملحقات حاسوب">Laptop accessory box</h3>
@@ -797,7 +797,7 @@
 <article class="ab-design-card" data-template="066">
 <div class="ab-design-art" aria-label="Computer mouse box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-066.webp" alt="Computer mouse box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-066.png" alt="Computer mouse box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Computer mouse box" data-ab-ar="علبة فأرة حاسوب">Computer mouse box</h3>
@@ -808,7 +808,7 @@
 <article class="ab-design-card" data-template="067">
 <div class="ab-design-art" aria-label="Keyboard box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-067.webp" alt="Keyboard box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-067.png" alt="Keyboard box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Keyboard box" data-ab-ar="علبة لوحة مفاتيح">Keyboard box</h3>
@@ -819,7 +819,7 @@
 <article class="ab-design-card" data-template="068">
 <div class="ab-design-art" aria-label="Charger package — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-068.webp" alt="Charger package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-068.png" alt="Charger package — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Charger package" data-ab-ar="عبوة شاحن">Charger package</h3>
@@ -830,7 +830,7 @@
 <article class="ab-design-card" data-template="069">
 <div class="ab-design-art" aria-label="Cable retail pack — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-069.webp" alt="Cable retail pack — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-069.png" alt="Cable retail pack — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Cable retail pack" data-ab-ar="عبوة كابل">Cable retail pack</h3>
@@ -841,7 +841,7 @@
 <article class="ab-design-card" data-template="070">
 <div class="ab-design-art" aria-label="Smart home device box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-070.webp" alt="Smart home device box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-070.png" alt="Smart home device box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Smart home device box" data-ab-ar="علبة جهاز منزلي ذكي">Smart home device box</h3>
@@ -852,7 +852,7 @@
 <article class="ab-design-card" data-template="071">
 <div class="ab-design-art" aria-label="Detergent bottle — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-071.webp" alt="Detergent bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-071.png" alt="Detergent bottle — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Detergent bottle" data-ab-ar="زجاجة منظف">Detergent bottle</h3>
@@ -863,7 +863,7 @@
 <article class="ab-design-card" data-template="072">
 <div class="ab-design-art" aria-label="Laundry powder box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-072.webp" alt="Laundry powder box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-072.png" alt="Laundry powder box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Laundry powder box" data-ab-ar="علبة مسحوق غسيل">Laundry powder box</h3>
@@ -874,7 +874,7 @@
 <article class="ab-design-card" data-template="073">
 <div class="ab-design-art" aria-label="Dishwashing liquid — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-073.webp" alt="Dishwashing liquid — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-073.png" alt="Dishwashing liquid — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Dishwashing liquid" data-ab-ar="سائل تنظيف الأطباق">Dishwashing liquid</h3>
@@ -885,7 +885,7 @@
 <article class="ab-design-card" data-template="074">
 <div class="ab-design-art" aria-label="Air freshener can — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-074.webp" alt="Air freshener can — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-074.png" alt="Air freshener can — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Air freshener can" data-ab-ar="عبوة معطر جو">Air freshener can</h3>
@@ -896,7 +896,7 @@
 <article class="ab-design-card" data-template="075">
 <div class="ab-design-art" aria-label="Cleaning wipes pack — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-075.webp" alt="Cleaning wipes pack — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-075.png" alt="Cleaning wipes pack — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Cleaning wipes pack" data-ab-ar="عبوة مناديل تنظيف">Cleaning wipes pack</h3>
@@ -907,7 +907,7 @@
 <article class="ab-design-card" data-template="076">
 <div class="ab-design-art" aria-label="Paper towel pack — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-076.webp" alt="Paper towel pack — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-076.png" alt="Paper towel pack — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Paper towel pack" data-ab-ar="عبوة مناديل ورقية">Paper towel pack</h3>
@@ -918,7 +918,7 @@
 <article class="ab-design-card" data-template="077">
 <div class="ab-design-art" aria-label="Trash bag box — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-077.webp" alt="Trash bag box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-077.png" alt="Trash bag box — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Trash bag box" data-ab-ar="علبة أكياس قمامة">Trash bag box</h3>
@@ -929,7 +929,7 @@
 <article class="ab-design-card" data-template="078">
 <div class="ab-design-art" aria-label="Candle jar — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-078.webp" alt="Candle jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-078.png" alt="Candle jar — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Candle jar" data-ab-ar="برطمان شمعة">Candle jar</h3>
@@ -940,7 +940,7 @@
 <article class="ab-design-card" data-template="079">
 <div class="ab-design-art" aria-label="Home fragrance diffuser — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-079.webp" alt="Home fragrance diffuser — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-079.png" alt="Home fragrance diffuser — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Home fragrance diffuser" data-ab-ar="ناشر عطر منزلي">Home fragrance diffuser</h3>
@@ -951,7 +951,7 @@
 <article class="ab-design-card" data-template="080">
 <div class="ab-design-art" aria-label="Storage container label — one product photo">
   <div class="ab-design-images">
-    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-080.webp" alt="Storage container label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
+    <figure class="ab-design-image-slot"><img src="assets/images/product-designs/product-080.png" alt="Storage container label — product photo" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption>Product photo</figcaption></figure>
   </div>
 </div>
 <div class="ab-design-info"><h3 data-ab-en="Storage container label" data-ab-ar="ملصق حاوية تخزين">Storage container label</h3>
