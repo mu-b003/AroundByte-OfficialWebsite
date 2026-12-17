@@ -1,12 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://aroundbyte.com/</loc></url>
-<url><loc>https://aroundbyte.com/products.html</loc></url>
-<url><loc>https://aroundbyte.com/services.html</loc></url>
-<url><loc>https://aroundbyte.com/about.html</loc></url>
-<url><loc>https://aroundbyte.com/contact.html</loc></url>
-<url><loc>https://aroundbyte.com/privacy-policy.html</loc></url>
-<url><loc>https://aroundbyte.com/cookie-policy.html</loc></url>
-<url><loc>https://aroundbyte.com/terms.html</loc></url>
-<url><loc>https://aroundbyte.com/disclaimer.html</loc></url>
+  <url><loc>https://aroundbyte.com/</loc></url>
+  <url><loc>https://aroundbyte.com/products.html</loc></url>
+  <url><loc>https://aroundbyte.com/services.html</loc></url>
+  <url><loc>https://aroundbyte.com/about.html</loc></url>
+  <url><loc>https://aroundbyte.com/contact.html</loc></url>
+  <url><loc>https://aroundbyte.com/privacy-policy.html</loc></url>
+  <url><loc>https://aroundbyte.com/cookie-policy.html</loc></url>
+  <url><loc>https://aroundbyte.com/terms.html</loc></url>
+  <url><loc>https://aroundbyte.com/disclaimer.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/merge-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/organize-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/extract-pdf-pages/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/crop-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/split-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/rotate-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/watermark-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/add-page-numbers/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/edit-pdf-metadata/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/image-to-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/pdf-to-jpg/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/pdf-to-png/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/compress-pdf/</loc></url>
+  <url><loc>https://aroundbyte.com/services/documents/add-pdf-border/</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/employee.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/general-student.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/institutional.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/kindergarten.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/primary-school.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/secondary-school.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/card/university.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/qrcode/</loc></url>
+  <url><loc>https://aroundbyte.com/services/qrcode/about.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/qrcode/contact.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/qrcode/privacy.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/qrcode/disclaimer.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/art/artwork.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/art/frames.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/art/about.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/art/contact.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/art/privacy.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/art/terms.html</loc></url>
+  <url><loc>https://aroundbyte.com/services/art/disclaimer.html</loc></url>
 </urlset>
