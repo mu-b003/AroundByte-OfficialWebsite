@@ -462,3 +462,18 @@ input:focus,textarea:focus{border-color:var(--gold);outline:2px solid color-mix(
     }
 }
 
+
+
+/* AroundByte navigation: make every destination read as a button */
+.nav{gap:10px;flex-wrap:wrap}
+.nav a.nav-button,.nav .service-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 16px;border:1px solid #f1df9a;border-radius:14px;background:#fff9df;color:#17171a;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 2px 5px rgba(35,28,0,.08);transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+.nav a.nav-button:hover,.nav .service-link:hover,.lang-btn:hover,.icon-btn:hover{background:#fff0b8;border-color:#f0c84b;color:#111;box-shadow:0 4px 10px rgba(35,28,0,.10);transform:translateY(-1px)}
+.nav a.nav-button[aria-current=page]{background:#fff4c9;border-color:#f0d77e;box-shadow:0 2px 6px rgba(35,28,0,.10);border-radius:14px;color:#17171a}
+.nav a.nav-buy-service{background:#ffd84d;border-color:#f2c52e;color:#17120a}
+.nav a.nav-buy-service:hover{background:#ffcf24;border-color:#e8b900}
+.nav a.nav-buy-service svg{width:17px;height:17px;fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.service-links{display:contents}
+.nav .service-link{font-size:13px;padding-inline:14px}
+.lang-btn,.icon-btn{background:#fff9df;border-color:#f1df9a;border-radius:12px;box-shadow:0 2px 5px rgba(35,28,0,.08)}
+@media(max-width:1100px){.nav{gap:7px}.nav a.nav-button,.nav .service-link{padding-inline:11px;font-size:13px}}
+@media(max-width:820px){.nav{gap:9px}.nav a.nav-button,.nav .service-link{width:100%;justify-content:flex-start;min-height:44px;padding:0 15px}.service-links{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;border:0}.nav a.nav-button[aria-current=page]{box-shadow:0 2px 6px rgba(35,28,0,.10)}}
